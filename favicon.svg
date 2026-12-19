@@ -1,13 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#070e1c"/>
-  <circle cx="32" cy="32" r="20" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="4 4"/>
-  <line x1="20" y1="20" x2="32" y2="32" stroke="#38bdf8" stroke-width="2"/>
-  <line x1="44" y1="20" x2="32" y2="32" stroke="#34d399" stroke-width="2"/>
-  <line x1="20" y1="44" x2="32" y2="32" stroke="#818cf8" stroke-width="2"/>
-  <line x1="44" y1="44" x2="32" y2="32" stroke="#38bdf8" stroke-width="2"/>
-  <circle cx="20" cy="20" r="3" fill="#38bdf8"/>
-  <circle cx="44" cy="20" r="3" fill="#34d399"/>
-  <circle cx="20" cy="44" r="3" fill="#818cf8"/>
-  <circle cx="44" cy="44" r="3" fill="#38bdf8"/>
-  <circle cx="32" cy="32" r="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .bg { fill: #15171c; stroke: #2c313c; }
+    .fg { stroke: #f3f5f8; }
+    .accent { fill: #3b9eff; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #ffffff; stroke: #d5d9e2; }
+      .fg { stroke: #15171c; }
+      .accent { fill: #0067dc; }
+    }
+  </style>
+  <rect class="bg" x="1" y="1" width="30" height="30" rx="7.5" stroke-width="1.5" />
+  <circle class="accent" cx="16" cy="8" r="2.5" />
+  <path class="fg" d="M16 10.8V24.2" stroke-width="2.4" stroke-linecap="round" />
+  <path class="fg" d="M11.2 14.5H20.8" stroke-width="2.4" stroke-linecap="round" />
+  <path class="fg" d="M7.9 18.3C7.9 22.1 11.4 24.5 16 24.5C20.6 24.5 24.1 22.1 24.1 18.3" stroke-width="2.4" stroke-linecap="round" />
+  <path class="fg" d="M6.5 19.6L8 17.9L9.7 19.2M25.5 19.6L24 17.9L22.3 19.2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
