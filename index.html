@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>itharbors — Local-first AI agent workspace &amp; developer tooling</title>
+  <meta name="description" content="Local-first AI agent workspace, cross-platform automation CLI tools & plugin runtime." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('ih-theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', t);
+        var l = localStorage.getItem('ih-lang') || (navigator.language && navigator.language.startsWith('zh') ? 'zh' : 'en');
+        document.documentElement.setAttribute('data-lang', l);
+        document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <canvas id="net-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>itharbors</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#featured" data-i18n="nav_featured">Featured</a>
+        <a href="#libraries" data-i18n="nav_libraries">Libraries</a>
+        <a href="https://github.com/itharbors" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-label="Switch language">中 / EN</button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="status-chip">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span data-i18n="badge">OPEN SOURCE ORGANIZATION</span>
+      </div>
+      <h1>itharbors</h1>
+      <p class="lead" data-i18n="hero_lead">
+        Local-first tooling for AI coding agents, cross-platform desktop &amp; browser automation, and modular Node.js / TypeScript applications.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/itharbors/harbors" target="_blank" rel="noreferrer">
+          <span data-i18n="cta_harbors">Explore Harbors</span> <span aria-hidden="true">↗</span>
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/itharbors" target="_blank" rel="noreferrer" data-i18n="cta_org">
+          Browse Organization
+        </a>
+      </div>
+      <div class="stack-row">
+        <div class="stack-node">
+          <span class="dot dot-cyan"></span>
+          <span>harbors</span>
+          <small data-i18n="stack_harbors">Workspace</small>
+        </div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="stack-node">
+          <span class="dot dot-green"></span>
+          <span>agent-tools</span>
+          <small data-i18n="stack_tools">Automation</small>
+        </div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="stack-node">
+          <span class="dot dot-indigo"></span>
+          <span>magnet</span>
+          <small data-i18n="stack_magnet">Runtime</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="featured" class="section">
+      <div class="section-head">
+        <span class="eyebrow">01 / CORE</span>
+        <h2 data-i18n="sec_featured">Featured Projects</h2>
+      </div>
+      <div class="card-grid card-grid-3">
+        <a class="card card-featured" href="https://github.com/itharbors/harbors" target="_blank" rel="noreferrer">
+          <div class="card-top">
+            <span class="card-badge" data-i18n="status_active">ACTIVE</span>
+            <span class="arrow">↗</span>
+          </div>
+          <h3>harbors</h3>
+          <p data-i18n="desc_harbors">
+            Local-first multi-host, multi-agent workspace and persistent terminal (Claude Code, Codex, Antigravity, ACP) with isolated Git worktrees.
+          </p>
+          <div class="tag-row">
+            <span>Apache-2.0</span>
+            <span>TypeScript</span>
+            <span>Local-First</span>
+          </div>
+        </a>
+
+        <a class="card" href="https://github.com/itharbors/agent-tools" target="_blank" rel="noreferrer">
+          <div class="card-top">
+            <span class="card-badge" data-i18n="status_active">ACTIVE</span>
+            <span class="arrow">↗</span>
+          </div>
+          <h3>agent-tools</h3>
+          <p data-i18n="desc_agent_tools">
+            Seven cross-platform CLI tools and eight Agent Skills for desktop &amp; browser automation across macOS, Windows, and Linux.
+          </p>
+          <div class="tag-row">
+            <span>Apache-2.0</span>
+            <span>CLI</span>
+            <span>Skills</span>
+          </div>
+        </a>
+
+        <a class="card" href="https://github.com/itharbors/magnet" target="_blank" rel="noreferrer">
+          <div class="card-top">
+            <span class="card-badge badge-muted" data-i18n="status_preview">PREVIEW</span>
+            <span class="arrow">↗</span>
+          </div>
+          <h3>magnet</h3>
+          <p data-i18n="desc_magnet">
+            Host-agnostic plugin runtime for Harbors-compatible Node.js 22+ applications with manifest validation and isolated storage.
+          </p>
+          <div class="tag-row">
+            <span>Apache-2.0</span>
+            <span>Node.js 22+</span>
+            <span>Plugins</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="libraries" class="section">
+      <div class="section-head">
+        <span class="eyebrow">02 / FOUNDATIONS</span>
+        <h2 data-i18n="sec_libraries">Libraries</h2>
+      </div>
+      <div class="card-grid card-grid-2">
+        <a class="card" href="https://github.com/itharbors/ui" target="_blank" rel="noreferrer">
+          <div class="card-top">
+            <span class="card-badge badge-mit">MIT</span>
+            <span class="arrow">↗</span>
+          </div>
+          <h3>ui</h3>
+          <p data-i18n="desc_ui">
+            Lightweight Web UI component library with base controls and a node graph editor.
+          </p>
+        </a>
+
+        <a class="card" href="https://github.com/itharbors/structures" target="_blank" rel="noreferrer">
+          <div class="card-top">
+            <span class="card-badge badge-mit">MIT</span>
+            <span class="arrow">↗</span>
+          </div>
+          <h3>structures</h3>
+          <p data-i18n="desc_structures">
+            Zero-dependency TypeScript data structures and scheduling utilities (event, queue, object-recycler, task-scheduler).
+          </p>
+        </a>
+
+        <a class="card" href="https://github.com/itharbors/module" target="_blank" rel="noreferrer">
+          <div class="card-top">
+            <span class="card-badge badge-mit">MIT</span>
+            <span class="arrow">↗</span>
+          </div>
+          <h3>module</h3>
+          <p data-i18n="desc_module">
+            Minimal zero-dependency module lifecycle and state management for TypeScript / Node.js.
+          </p>
+        </a>
+
+        <a class="card" href="https://github.com/itharbors/workflow" target="_blank" rel="noreferrer">
+          <div class="card-top">
+            <span class="card-badge badge-mit">MIT</span>
+            <span class="arrow">↗</span>
+          </div>
+          <h3>workflow</h3>
+          <p data-i18n="desc_workflow">
+            Configurable workspace &amp; task runner for simplifying project setup and build pipelines.
+          </p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer_credit">
+        Maintained by <a href="https://github.com/VisualSJ" target="_blank" rel="noreferrer">Sijie Wang (@VisualSJ)</a>
+      </span>
+      <div class="footer-links">
+        <a href="https://visualsj.github.io" target="_blank" rel="noreferrer">visualsj.github.io</a>
+        <a href="https://github.com/itharbors" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
