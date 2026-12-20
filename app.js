@@ -1,394 +1,215 @@
 (function () {
   'use strict';
 
-  /* ==========================================================================
-     1. Bilingual Copy Dictionary (zh-CN & English)
-     ========================================================================== */
   var I18N = {
     zh: {
-      page_title: 'Harbors — 本地优先的多机、多 Agent 协作与持久终端工作台',
+      page_title: 'Harbors — 在多台电脑和手机上，并行跑原厂 Coding Agent',
       lang_btn: 'EN',
       btn_copy: '复制',
       copied_msg: '已复制到剪贴板',
 
-      nav_workbench: '交互预览',
-      nav_workflow: '极简上手',
-      nav_capabilities: '核心能力',
-      nav_comparison: '方案对比',
-      nav_ecosystem: '生态矩阵',
-      nav_cta: '30 秒部署',
+      nav_preview: '预览',
+      nav_features: '核心卖点',
+      nav_start: '快速开始',
+      nav_cta: '本地部署',
 
-      hero_badge_1: '本地优先 · 零提示词污染',
-      hero_badge_2: '多机与手机 100% 业务对等',
-      hero_h1_main: '掌控每一台开发机上的 Coding Agent',
-      hero_h1_sub: '安静、持久、如原厂般纯粹。',
-      hero_lead: '告别散乱的十几个终端窗口与臃肿的包装器。在同一套沉稳的三栏工作台中，直接运行原厂 Claude Code、Codex、Antigravity 与无头持久终端——关掉页面不断连，拿起手机也能全功能接力。',
-      hero_cta_primary: '立即免费部署',
-      hero_cta_secondary: '浏览 GitHub 源码',
-      compat_label: '原生直通引擎',
+      hero_badge: '开源 · 本地优先 · 零提示词注入',
+      hero_h1_main: '在多台电脑和手机上，并行跑原厂 Coding Agent',
+      hero_h1_sub: '合盖不断连。',
+      hero_lead: '把 Claude Code、Codex、Antigravity 和持久终端收进一个安静的工作台。不套壳、不改行为，离开工位也能用手机接力。',
+      hero_cta_primary: '一分钟本地部署',
+      hero_cta_secondary: 'GitHub 源码',
 
-      tab_chat: '原生项目对话',
-      tab_term: '持久无头终端',
-      tab_bot: '常驻 Bot 与自动委派',
-      tab_tasks: '可插拔任务中心',
-      vp_desktop: '桌面三栏工作台',
-      vp_mobile: '手机端 100% 同构',
+      tab_chat: '项目对话',
+      tab_term: '持久终端',
+      tab_bot: 'Bot 与委派',
+      tab_tasks: '任务中心',
+      vp_desktop: '桌面端',
+      vp_mobile: '手机端',
 
-      wb_daemon_status: 'harbor daemon · node:sqlite · @xterm/headless',
-      wb_search_placeholder: '搜索工作台…',
-      wb_nav_tasks: '任务中心',
-      wb_bot_arch: '架构搭档',
-      wb_bot_rel: '发布巡检',
-      wb_sec_projects: '项目',
-      wb_hosts_online: '● 2 台主机在线',
-      wb_side_btn: '旁路问答 /btw',
+      wb_search: '搜索工作台',
+      wb_tasks: '任务中心',
+      wb_bot_name: '研发 RD',
+      wb_bot_sub: '8 会话 · 5 Worker',
+      wb_projects: '项目',
+      wb_proj_sub: 'main · mac',
+      wb_hosts_online: '2 台在线',
+      wb_side_btn: '/btw',
 
-      side_title: '旁路只读问答 (/btw)',
-      side_plan_lock: 'Plan 只读',
-      side_answer: '该围栏在服务端写入 PTY 前校验当前前台进程组 ID，确保自动化指令绝不会在用户打开 vim 或 less 时误注入屏幕。主对话无需中断。',
-      side_quote_back: '❝ 引用结论回主对话',
-      side_footer: '100% 实色不透明对照 · 零主对话上下文污染',
+      side_title: '旁路问答 (/btw)',
+      side_lock: '只读',
+      side_answer: '写入终端前先校验前台进程组 ID，避免你正在编辑 vim 或看日志时被误打入命令。不影响主对话上下文。',
+      side_quote: '❝ 引用回主对话',
+      side_foot: '独立只读，随时关闭',
 
-      cmdk_title: '🔍 搜索主机、项目、Bot、历史会话与已折叠委派…',
-      cmdk_item_1: '校验 7 层架构门禁与 PTY 围栏',
-      cmdk_item_2: '持久无头终端 (zsh · 存活 18h)',
-      cmdk_item_3: '跨仓协议对齐与 Worker 派发',
-      cmdk_item_4: '任务中心 · 今天 (关联 2 个活跃会话)',
+      cmdk_title: '搜索项目、Bot、会话与终端…',
+      cmdk_1: '检查连接时效性',
+      cmdk_2: '持久终端 (存活 18h)',
+      cmdk_3: '研发 RD · 跨机测试回归',
+      cmdk_4: '任务中心 · 今天',
 
-      phone_tab_chat: '原生对话',
-      phone_tab_term: '持久终端',
-      m_sess_1: '校验 7 层架构门禁',
-      m_sess_2: '>_ zsh · 无头终端',
-      m_sess_fold: '▸ 更早 (4 条 24h 自动收拢)',
-      m_eyebrow: '100% DESKTOP-TO-MOBILE PARITY',
-      m_title: '离开工位，手机不是“只读显示器”，而是完整主力台。',
-      m_desc: '大多数研发工具的移动端只能看通知。Harbors 从第一天就按桌面与手机 100% 业务同构设计——在路上同样可以新建 Worktree、编辑 Bot 长期记忆、当场切换 Turbo 权限或接管终端按键。',
-      mp1_t: '「左 54px 窄轨 + 右二级列表」双列实色抽屉',
-      mp1_d: '点左上角 [☰ harbors] 一次呼出全部范围与会话列表，1 次点击跨项目、Bot 与任务中心切换，告别层层返回。',
-      mp2_t: '防滚屏误触保护 + 终端快捷辅助按键条',
-      mp2_d: '打开终端默认放心上下滑动看日志；点击「接管输入」即刻浮出 Esc、Tab、Ctrl+C 与方向键，在手机上从容操控交互式命令行。',
-      mp3_t: '#pair 零知识配对 + 6 位验证码，免装任何根证书',
-      mp3_d: '局域网与异地 5G 共用同一套端到端加密（E2EE）连接机制，核对两端 6 位数字即可绑定，支持毫秒级吊销授权。',
+      phone_chat: '对话',
+      phone_term: '终端',
+      m_s1: '检查连接时效性',
+      m_s2: '>_ zsh · 持久终端',
+      m_title: '离开工位，手机也能完整干活',
+      m_desc: '不只是看通知。手机浏览器里照样切换权限、批准工具、敲终端、管项目。',
+      m_b1: '点左上角 <strong>☰ harbors</strong> 一次呼出全部项目与会话',
+      m_b2: '终端自带 <strong>Esc / Tab / Ctrl+C / 方向键</strong> 辅助键条',
+      m_b3: '6 位验证码配对，无需安装根证书',
 
-      m1_title: '项目会话提示词注入',
-      m1_desc: '100% 尊重代码仓 CLAUDE.md / AGENTS.md 与原厂 CLI 行为，绝不暗中拼接系统提示词。',
-      m2_title: '对话与终端无损秒切',
-      m2_desc: '服务端持有 @xterm/headless 屏幕快照与 SQLite 事件流，无需左右分屏挤占视野。',
-      m3_title: '桌面与手机业务对等',
-      m3_desc: '切模型、批原生工具权限、改 Bot 记忆、敲持久终端，已授权手机端零能力阉割。',
-      m4_title: '单向 DAG 工程门禁',
-      m4_desc: 'tsc -b 与 dependency-cruiser 静态强制隔离，任务看板可一键无痕停用。',
+      feat_title: '为什么用 Harbors',
+      feat_sub: 'Agent 已经能并行干活了，但你的工具还停留在「一次盯一个终端窗口」。',
 
-      wf_eyebrow: 'SIMPLE BY SUBTRACTION',
-      wf_title: '简单到零学习成本：你只管开「对话」或「终端」。',
-      wf_desc: '我们砍掉了多标签栏、半吊子内置 Diff 面板、手工启动 Worker 表单和繁琐的主机筛选条。列表自己会归拢，进程自己会休眠唤醒，30 秒即可进入专注研发心流。',
-      s1_title: '添加目录或隔离 Git Worktree',
-      s1_desc: '直接接入任意本地代码仓，或一行命令切出独立分支的 Git Worktree。多个 Agent 并行改代码互不踩踏，内置四重防误删安全围栏保护主工作树。',
-      s2_title: '免弹窗开聊，原厂手感原汁原味',
-      s2_desc: '点「+」直达全宽纯净画布，首条消息懒启动，也可一键接续本机已有 CLI 历史。底栏随时切换五档原厂权限（Shift+Tab），完整支持 / 技能、$ 指令与 @ 文件补全。',
-      s3_title: '合盖不断连，列表自动替你打扫',
-      s3_desc: '无头守护进程在后台稳固托管所有对话与 PTY。已完结的 Worker 自动折叠为一行摘要，静置满 24 小时的空闲会话自动沉入「更早」，彻底告别手动归档。',
+      th_scene: '你每天遇到的场景',
+      th_before: '只开终端 / 重型套壳工具',
+      th_after: '用 Harbors',
+      c1_dim: '同时推进多个需求',
+      c1_before: '开一堆窗口来回找，忘了哪个在跑、哪个已完成；同仓库还要手动切 Git Worktree。',
+      c1_after: '一个侧栏看清所有项目与会话，分支自动隔离，跑完自动收起。',
+      c2_dim: '离开工位 / 关电脑',
+      c2_before: '卡在一次权限确认就干等两小时；出门连 SSH，小屏敲终端太痛苦。',
+      c2_after: '关网页不断连。手机浏览器直接批权限、发指令、敲持久终端。',
+      c3_dim: '多台电脑来回切',
+      c3_before: '代码分散在 Mac、Linux、云主机，各管各的，得先想「仓在哪台机器上」。',
+      c3_after: '多台机器收进同一个入口，在线离线一目了然，一点就能接力。',
+      c4_dim: '想管起来，又怕被绑架',
+      c4_before: '很多 GUI 套壳太重，还常偷偷改提示词、滞后于官方 CLI 新能力。',
+      c4_after: '项目对话零注入，权限模式和 / @ $ 命令直接透传官方 CLI。',
 
-      cap_eyebrow: 'CORE CAPABILITIES',
-      cap_title: '为重度 Agent 协作打磨的六大核心底座。',
-      cap_desc: '每一项功能都源自真实多机、多仓、多 Agent 并行研发的高频痛点——克制、可靠，绝不喧宾夺主。',
-      c1_kicker: 'NATIVE-FIRST RUNTIME',
-      c1_title: '原厂 Agent 100% 直通与热插拔自定义适配器',
-      c1_desc: '原生适配 Claude Code、Codex、Antigravity 与通用 ACP 协议，并支持文件夹包形式的自定义 Agent Adapter 热发现与双向版本门禁校验。无论是桌面、手机还是跨机端，在任何会话底栏均可当场自由切换原厂五档权限模式与推理强度，幽灵续写建议按 Tab 一键转入草稿。',
-      c2_kicker: 'SELECTION QUOTE & /BTW',
-      c2_title: '划词精准引用与 /btw 实色旁路问答',
-      c2_desc: '划选任意正文或代码块点击「❝ 引用」自动保留语言围栏叠加入框；或输入 /btw 秒开 100% 实色不透明的只读旁路面板——主对话运行中也能随时追问细节，结论一键引用回主线，需要改代码时一键升格为独立会话。',
-      c3_kicker: 'HEADLESS DAEMON & FENCED PTY',
-      c3_title: '类 tmux 无头守护进程与进程组围栏终端',
-      c3_desc: '内置 node:sqlite WAL 持久化与 @xterm/headless 服务端终端仿真。独创基于前台进程组（fg_pgid）的围栏写入保护，彻底杜绝自动化命令误打进正在打开的 vim 或 less；浏览器刷新或守护进程热重启均零丢帧恢复。',
-      c4_kicker: 'PERSISTENT BOTS & 1-HOP ORCHESTRATION',
-      c4_title: '透明 Markdown 长期记忆与跨机 1 跳 Bot 编排',
-      c4_desc: '告别每次开新会话重复粘贴个人偏好。常驻 Bot 维护完全透明、可随时审阅自优化的 SOUL.md 与 MEMORY.md 文件；在对话中自然交代跨仓或跨机任务，Bot 自动在同机派发隔离项目 Worker，或向远端主机目标 Bot 发起严格限 1 跳的异步委派，持久化 Outbox 确保结果可靠回传。',
-      c5_kicker: 'MULTI-HOST MESH & QUOTA VISIBILITY',
-      c5_title: '多机 E2EE 统一侧栏、多 Hub 自动择优与订阅余量透视',
-      c5_desc: '将台式机、随身笔记本与 Linux 开发机经应用层端到端加密（E2EE）汇聚进同一混合目录（局域网千兆优先、出门自动切公网盲转 Hub，⌘K 秒级穿透检索）。远端主机合盖离线仅以安静灰点标示，绝不弹全局警告条；左下角内置轻量弹层，随时按主机查看各 Agent 订阅配额余量。',
-      c6_kicker: 'DECOUPLED ROAMING TASK EXTENSION',
-      c6_title: '完全解耦的对等漫游任务中心与循环双护栏',
-      c6_desc: '按 N 键 1 秒原地新建待办，支持跨主机将多条会话作为“活书签”单向绑定并按冷热聚合状态（仅待授权/异常高亮），或按依赖自动唤醒指定 Bot 开纯净对话。多主力机支持 SQLite HLC 离线读写与一键断连无痕回滚；日历循环任务内置“前序未完绝不叠卡烧 Token”双护栏——不喜欢任务系统？一行命令彻底停用，核心层零残留。',
-      c6_pill_1: '● 待授权 · 2 个关联会话',
+      bot_note: '当同时盯多个项目也嫌累时，还可以把跨项目和跨机任务交给有长期记忆的 Bot 去协调。',
 
-      cmp_eyebrow: 'WHY HARBORS',
-      cmp_title: '既有本地终端的纯粹掌控力，又有现代商业产品的从容体验。',
-      cmp_desc: '对比传统终端复用器、重型 Electron 桌面套壳工具与云端沙箱 IDE，Harbors 在原厂保真度、跨机协同与极简交互之间找到了黄金平衡点。',
-      th_dim: '核心维度',
-      th_tmux: 'tmux / 传统多终端 TUI',
-      th_wrapper: '重型桌面 Agent 套壳器',
-      th_harbors: 'Harbors 本地优先工作台',
-      r1_dim: '原厂 Agent 保真度',
-      r1_tmux: '纯字符流，缺少结构化工具折叠、划词引用与可视化审批卡',
-      r1_wrap: '常注入私有提示词或锁定包装工作流，滞后于原厂 CLI 新特性',
-      r1_harb: '项目会话 0% 提示词注入；原厂五档权限、/ · $ · @ 补全与内联审批直通',
-      r2_dim: '多机与移动端体验',
-      r2_tmux: 'SSH 断线易失联，手机小屏敲快捷键与滚屏极度痛苦',
-      r2_wrap: '绑定单台桌面操作系统（如仅限 macOS），移动端无法操作或仅只读',
-      r2_harb: '多机统一侧栏 + 离线安静降噪；已授权手机浏览器 100% 全功能对等与辅助键条',
-      r3_dim: '界面心智与资源开销',
-      r3_tmux: '多 Pane 挤压变形，历史会话与退出的终端需手工逐一清理',
-      r3_wrap: 'Electron 多实例内存占用高，强绑复杂 Diff 分屏与强制任务流',
-      r3_harb: '轻量 Node.js 22 无头守护进程；专注单视图秒切，完结委派与 24h 闲置自动折叠',
-      r4_dim: '长期记忆与安全边界',
-      r4_tmux: '无跨仓角色记忆，自动化脚本无前台进程组防误写保护',
-      r4_wrap: '记忆黑盒存储难以审计，子 Agent 权限边界容易套娃失控',
-      r4_harb: '透明 Markdown 记忆；严禁后台 Agent 子进程自批权限、改配置或超 1 跳套娃转包',
+      arch_note: '想了解架构分层、通信协议与安全边界？',
+      arch_link: '查看技术文档 ↗',
 
-      arch_eyebrow: 'ARCHITECTURAL RIGOR',
-      arch_title: '7 层单向 DAG 物理隔离与安全红线',
-      arch_desc: '每次提交均经 TypeScript Project References 与 dependency-cruiser 静态门禁校验（0 循环依赖、0 跨层穿透）。所有受管后台 Agent 子进程在服务端协议层被严格拦截：绝不允许调用接口自批或代批工具权限（agent.approve），绝不允许篡改宿主设置或销毁无关工作区。',
-      dag_l0: '零依赖协议契约与 Zod 校验',
-      dag_l1a: 'VT 快照、流控与 pgid 围栏',
-      dag_l1b: 'Claude / Codex / AGY / ACP',
-      dag_l2: 'SQLite、Worktree、Bot 与会话',
-      dag_l3: '鉴权、多机互联与 RPC 网关',
-      dag_l4: 'Unix Socket CLI 与三栏工作台',
+      qs_title: '一分钟本地部署',
+      qs_desc: '无需云账号或外部数据库，所有代码与会话留在你自己的机器上。',
+      qs_t1: '安装与启动',
+      qs_t2: '命令行调用',
+      qs_req: '环境要求',
+      qs_py: '推荐（原生 PTY）',
 
-      qs_eyebrow: 'QUICK START',
-      qs_title: '一分钟本地部署，所有代码与数据留在你自己的机器上。',
-      qs_desc: '基于 Node.js 22 原生内置 node:sqlite 构建，无需配置外部数据库或云账号，克隆即跑。',
-      qs_tab_1: '1. 安装与启动',
-      qs_tab_2: '2. CLI 自动化调度',
-      qs_tab_3: '3. 守护进程与插件',
-      qs_tab_4: '4. 安装 agent-tools',
-      qs_req_title: '运行环境要求',
-      qs_req_py: '推荐（零编译分配原生 PTY）',
-      qs_tip: '提示：执行 <code class="mono">pnpm --filter @harbor/cli link --global</code> 后，即可在任意目录直接使用 <code class="mono">harbor start</code>。',
-
-      eco_eyebrow: 'ITHARBORS ECOSYSTEM',
-      eco_title: '围绕本地优先 Agent 打造的开源技术矩阵。',
-      eco_desc: '除旗舰工作台 Harbors 外，itharbors 还提供跨平台桌面/浏览器自动化工具集与模块化运行时底座，全部遵循宽松开源协议。',
-      eco_at_desc: '7 个独立跨平台命令行工具 + 8 个开箱即用的 Agent Skills，赋予 Coding Agent 操作真实浏览器、原生桌面窗口、OCR 键鼠、Office 文档与录屏通知的能力，每一步均输出干净的结构化 JSON。',
-      at_1: '网页浏览、填表与 Markdown 提取',
-      at_2: '原生窗口、无障碍控件与剪贴板',
-      at_3: '屏幕截图、本地 OCR 与键鼠操控',
-      at_4: 'PDF/Office 读写、录屏抽帧与通知',
-      eco_mag_desc: '面向 Harbors 生态兼容应用的宿主无关插件运行时。内置严格的插件 Manifest 契约校验、受控生命周期状态机（加载 / 激活 / 销毁）以及插件级独立存储空间隔离。',
-      mag_1: '运行时版本与类型边界强校验',
-      mag_2: '确定性加载、热切换与安全卸载',
-      mag_3: '插件私有持久化作用域隔离',
-      lib_ui: '轻量级 Web UI 基础控件库与高性能节点图编辑器（Node Graph）。',
-      lib_struct: '零依赖 TypeScript 基础数据结构、事件总线、对象池与任务调度器。',
-      lib_mod: '零依赖的极简 TypeScript / Node.js 模块生命周期与状态管理底座。',
-      lib_wf: '声明式多包工作区与构建流水线编排工具。',
-
-      footer_desc: '本地优先的多机、多 Agent 协作与持久终端工作台。尊重原厂 CLI 体验，守护本地代码主权。',
-      f_col_prod: '产品导航',
-      f_qs: '快速部署',
-      f_col_eco: '开源仓库',
-      f_col_docs: '文档与资源',
-      f_kb: '架构与设计知识库',
-      footer_copy: 'Apache-2.0 &amp; MIT Open Source · 由 <a href="https://github.com/VisualSJ" target="_blank" rel="noreferrer">Sijie Wang (@VisualSJ)</a> 构建与维护'
+      f_docs: '文档',
+      footer_copy: 'Apache-2.0 License'
     },
 
     en: {
-      page_title: 'Harbors — Local-First Multi-Host, Multi-Agent Workbench & Persistent Terminal',
+      page_title: 'Harbors — Run Native Coding Agents Across Every Machine',
       lang_btn: '中文',
       btn_copy: 'Copy',
       copied_msg: 'Copied to clipboard',
 
-      nav_workbench: 'Workbench',
-      nav_workflow: 'How It Works',
-      nav_capabilities: 'Capabilities',
-      nav_comparison: 'Why Harbors',
-      nav_ecosystem: 'Ecosystem',
+      nav_preview: 'Preview',
+      nav_features: 'Why Harbors',
+      nav_start: 'Quick Start',
       nav_cta: 'Get Started',
 
-      hero_badge_1: 'Local-First · Zero Prompt Injection',
-      hero_badge_2: '100% Desktop & Mobile Parity',
-      hero_h1_main: 'Every machine. Every coding agent.',
-      hero_h1_sub: 'One calm, persistent workbench.',
-      hero_lead: 'Stop juggling scattered terminal tabs and heavy wrapper IDEs. Run native Claude Code, Codex, Antigravity, and persistent headless PTYs across isolated Git worktrees and paired machines — with zero prompt injection and full control from your phone.',
-      hero_cta_primary: 'Deploy Locally in 60s',
-      hero_cta_secondary: 'View on GitHub',
-      compat_label: 'Native Engines',
+      hero_badge: 'Open Source · Local-First · Zero Prompt Injection',
+      hero_h1_main: 'Run native coding agents across every machine',
+      hero_h1_sub: 'Close your lid. Keep going.',
+      hero_lead: 'Bring Claude Code, Codex, Antigravity, and persistent terminals into one calm workbench. No wrappers, no injected prompts, full control from your phone.',
+      hero_cta_primary: 'Deploy in 60s',
+      hero_cta_secondary: 'GitHub',
 
-      tab_chat: 'Native Project Chat',
-      tab_term: 'Persistent Headless PTY',
-      tab_bot: 'Persistent Bot & Workers',
-      tab_tasks: 'Optional Task Center',
-      vp_desktop: 'Desktop 3-Column',
-      vp_mobile: 'Mobile 100% Parity',
+      tab_chat: 'Project Chat',
+      tab_term: 'Persistent PTY',
+      tab_bot: 'Bot & Delegation',
+      tab_tasks: 'Task Center',
+      vp_desktop: 'Desktop',
+      vp_mobile: 'Mobile',
 
-      wb_daemon_status: 'harbor daemon · node:sqlite · @xterm/headless',
-      wb_search_placeholder: 'Search workbench…',
-      wb_nav_tasks: 'Task Center',
-      wb_bot_arch: 'Arch Partner',
-      wb_bot_rel: 'Release Bot',
-      wb_sec_projects: 'PROJECTS',
-      wb_hosts_online: '● 2 Hosts Online',
-      wb_side_btn: 'Side Q&A /btw',
+      wb_search: 'Search',
+      wb_tasks: 'Tasks',
+      wb_bot_name: 'Eng RD',
+      wb_bot_sub: '8 chats · 5 Workers',
+      wb_projects: 'PROJECTS',
+      wb_proj_sub: 'main · mac',
+      wb_hosts_online: '2 online',
+      wb_side_btn: '/btw',
 
-      side_title: 'Side Read-Only Q&A (/btw)',
-      side_plan_lock: 'Plan Read-Only',
-      side_answer: 'The write fence verifies the live foreground process group ID before writing bytes to the PTY, preventing automated commands from corrupting open vim or less sessions.',
-      side_quote_back: '❝ Quote Back to Main Chat',
-      side_footer: '100% Solid Opaque Surface · Zero Context Pollution',
+      side_title: 'Side Q&A (/btw)',
+      side_lock: 'Read-only',
+      side_answer: 'Verifies the active foreground process group before writing to the PTY so commands never corrupt open vim or less buffers. Main context stays clean.',
+      side_quote: '❝ Quote to main chat',
+      side_foot: 'Isolated read-only panel',
 
-      cmdk_title: '🔍 Search hosts, projects, Bots, sessions & folded delegations…',
-      cmdk_item_1: 'Verify 7-layer DAG gate & PTY write fence',
-      cmdk_item_2: 'Persistent headless terminal (zsh · up 18h)',
-      cmdk_item_3: 'Cross-repo contract sync & Worker dispatch',
-      cmdk_item_4: 'Task Center · Today (2 linked active sessions)',
+      cmdk_title: 'Search projects, Bots, chats & terminals…',
+      cmdk_1: 'Check connection expiry',
+      cmdk_2: 'Persistent PTY (up 18h)',
+      cmdk_3: 'Eng RD · Cross-host regression',
+      cmdk_4: 'Tasks · Today',
 
-      phone_tab_chat: 'Native Chat',
-      phone_tab_term: 'Persistent PTY',
-      m_sess_1: 'Verify 7-layer DAG gate',
-      m_sess_2: '>_ zsh · Headless PTY',
-      m_sess_fold: '▸ Earlier (4 auto-settled after 24h)',
-      m_eyebrow: '100% DESKTOP-TO-MOBILE PARITY',
-      m_title: 'Step away from your desk without losing a single capability.',
-      m_desc: 'Most developer tools treat mobile as a read-only notification feed. Harbors gives authorized phone browsers 100% parity — create worktrees, edit Bot memory, switch to Turbo mode, or drive interactive terminals on the go.',
-      mp1_t: '54px Narrow Rail + Context List Dual-Column Solid Drawer',
-      mp1_d: 'Tap [☰ harbors] once to see every scope and session list side-by-side. Switch across Projects, Bots, and Tasks in a single tap.',
-      mp2_t: 'Anti-Mis-Scroll Guard + Terminal Helper Keybar',
-      mp2_d: 'Scroll build logs safely by default; tap "Take Control" to summon Esc, Tab, Ctrl+C, and arrow keys right above your mobile keyboard.',
-      mp3_t: '#pair Zero-Knowledge Link + 6-Digit SAS — Zero Root Certificates',
-      mp3_d: 'Unified end-to-end encrypted (E2EE) access across LAN Wi-Fi and 5G remote Hubs. Verify a 6-digit code once and revoke access instantaneously anytime.',
+      phone_chat: 'Chat',
+      phone_term: 'Terminal',
+      m_s1: 'Check connection expiry',
+      m_s2: '>_ zsh · Persistent PTY',
+      m_title: 'Full workbench right on your phone',
+      m_desc: 'Not just read-only alerts. Switch modes, approve tool calls, type in persistent terminals, and manage repos on the go.',
+      m_b1: 'Tap <strong>☰ harbors</strong> to jump between every project and chat',
+      m_b2: 'Built-in <strong>Esc / Tab / Ctrl+C / Arrows</strong> helper bar',
+      m_b3: '6-digit pairing code — no root certificates needed',
 
-      m1_title: 'Prompt Injection in Projects',
-      m1_desc: '100% faithful to your repo CLAUDE.md / AGENTS.md and official CLI behavior — zero hidden wrapper prompts.',
-      m2_title: 'Chat ↔ Terminal Instant Switch',
-      m2_desc: 'Server-side @xterm/headless snapshots and SQLite streams enable lossless 0ms switching without cramped split panes.',
-      m3_title: 'Desktop-to-Mobile Feature Parity',
-      m3_desc: 'Switch models, approve native tool calls, edit Bot memory, and type in persistent PTYs from your phone.',
-      m4_title: 'Unidirectional DAG Gate',
-      m4_desc: 'Enforced by tsc -b and dependency-cruiser; the Task Center extension can be disabled cleanly with zero trace.',
+      feat_title: 'Why Harbors',
+      feat_sub: "Agents can already work in parallel. Your workflow shouldn't be stuck staring at one terminal at a time.",
 
-      wf_eyebrow: 'SIMPLE BY SUBTRACTION',
-      wf_title: 'Zero learning curve: you only ever open a Chat or a Terminal.',
-      wf_desc: 'We removed tab-bar clutter, half-baked diff panes, manual Worker forms, and cramped host filter strips. Lists declutter themselves and idle processes hibernate transparently.',
-      s1_title: 'Add Any Repo or Isolated Worktree',
-      s1_desc: 'Attach an existing folder or spin up an isolated Git worktree in one command. Run multiple agents in parallel without file collisions, backed by 4-layer deletion guardrails.',
-      s2_title: 'Chat Immediately — Zero Setup Modals',
-      s2_desc: 'Click "+" to enter a clean full-width canvas or resume an existing local CLI session. Cycle native permission modes (Shift+Tab) and use /, $, and @ completions naturally.',
-      s3_title: 'Close Your Laptop. Lists Clean Themselves.',
-      s3_desc: 'The headless background daemon keeps every session and PTY alive. Completed Workers fold into a single summary line, and 24h idle chats settle into "Earlier" automatically.',
+      th_scene: 'Daily situation',
+      th_before: 'Raw terminals / wrapper IDEs',
+      th_after: 'With Harbors',
+      c1_dim: 'Juggling multiple tasks',
+      c1_before: "Scattered tabs, lost track of what's running or done, and manual Git worktrees.",
+      c1_after: 'One sidebar shows every project and chat. Branches stay isolated and finished work tucks away.',
+      c2_dim: 'Stepping away from your desk',
+      c2_before: 'One permission prompt stalls everything; SSH on a phone screen is painful.',
+      c2_after: 'Sessions stay alive when you close your laptop. Approve calls, reply, and use terminals from your phone.',
+      c3_dim: 'Switching across machines',
+      c3_before: 'Repos live on a Mac, a Linux box, and a cloud VM—each managed separately.',
+      c3_after: 'Every machine lives in one unified view. Jump in and pick up where you left off.',
+      c4_dim: 'Keeping official CLI fidelity',
+      c4_before: 'Heavy wrappers burn RAM, alter system prompts, and lag behind official CLI updates.',
+      c4_after: 'Zero prompt injection in project chats. Native permission modes and / @ $ commands pass straight through.',
 
-      cap_eyebrow: 'CORE CAPABILITIES',
-      cap_title: 'Six foundational pillars engineered for daily multi-agent work.',
-      cap_desc: 'Every capability solves a concrete bottleneck in multi-repo, multi-machine engineering — calm, deterministic, and stays out of your way.',
-      c1_kicker: 'NATIVE-FIRST RUNTIME',
-      c1_title: '100% Native Agent Pass-Through & Hot-Plug Adapters',
-      c1_desc: 'First-class adapters for Claude Code, Codex, Antigravity, and ACP, plus folder-package custom Agent Adapters with bidirectional version gates. Switch all 5 native permission tiers and reasoning effort on the spot from any device.',
-      c2_kicker: 'SELECTION QUOTE & /BTW',
-      c2_title: 'Code-Preserving Selection Quote & /btw Solid Side Q&A',
-      c2_desc: 'Highlight any text or code block to quote with language fences intact, or type /btw to open a 100% solid opaque read-only side panel mid-run without polluting main chat context — then quote conclusions straight back.',
-      c3_kicker: 'HEADLESS DAEMON & FENCED PTY',
-      c3_title: 'tmux-Class Headless Daemon & pgid-Fenced Terminals',
-      c3_desc: 'Powered by node:sqlite WAL and @xterm/headless VT snapshots. Foreground process-group (fg_pgid) write fencing prevents automated bytes from landing inside an open vim or less buffer.',
-      c4_kicker: 'PERSISTENT BOTS & 1-HOP ORCHESTRATION',
-      c4_title: 'Transparent Markdown Memory & 1-Hop Bot Delegation',
-      c4_desc: 'Persistent Bots maintain plain SOUL.md and MEMORY.md files you own and audit. Bots automatically dispatch isolated same-host Project Workers or 1-hop cross-host Bot delegations via a durable Outbox.',
-      c5_kicker: 'MULTI-HOST MESH & QUOTA VISIBILITY',
-      c5_title: 'Multi-Host E2EE Catalog, Multi-Hub Failover & Quota Popover',
-      c5_desc: 'Unify your desktop, travel laptop, and Linux dev box over end-to-end encryption (LAN-first speed with automatic blind-relay Hub failover; ⌘K searches all hosts). Offline machines show a quiet grey dot — never a noisy global banner.',
-      c6_kicker: 'DECOUPLED ROAMING TASK EXTENSION',
-      c6_title: 'Decoupled Roaming Task Center & Calendar Guardrails',
-      c6_desc: 'Press N for 1-second inline task creation, bind cross-host sessions as live bookmarks with hot/cold status pills, sync peer-to-peer via SQLite HLC with 1-click merge rollback, or disable the plugin completely.',
-      c6_pill_1: '● Approval · 2 Linked Sessions',
+      bot_note: 'When juggling multiple projects still feels tiring, you can hand cross-project and cross-host work to Bots with long-term memory.',
 
-      cmp_eyebrow: 'WHY HARBORS',
-      cmp_title: 'Raw local terminal authority meets calm commercial product craft.',
-      cmp_desc: 'Compared against raw terminal multiplexers and heavy Electron desktop wrappers, Harbors delivers native CLI fidelity, multi-host reach, and effortless visual clarity.',
-      th_dim: 'Dimension',
-      th_tmux: 'tmux / Raw Terminal TUIs',
-      th_wrapper: 'Heavy Desktop Agent Wrappers',
-      th_harbors: 'Harbors Local-First Workbench',
-      r1_dim: 'Native CLI Fidelity',
-      r1_tmux: 'Raw ANSI text; no collapsible tool diffs, selection quotes, or inline approval cards',
-      r1_wrap: 'Often injects hidden wrapper prompts or rigid review flows that lag official CLIs',
-      r1_harb: '0% prompt injection in project chats; native 5 permission modes, / · $ · @ & inline approvals',
-      r2_dim: 'Multi-Host & Mobile',
-      r2_tmux: 'Fragile SSH panes; painful keystrokes and scrolling on mobile screens',
-      r2_wrap: 'Locked to a single desktop OS; mobile is non-existent or read-only notifications',
-      r2_harb: 'Unified multi-host sidebar + quiet offline state; 100% mobile parity with PTY helper keys',
-      r3_dim: 'Cognitive & RAM Load',
-      r3_tmux: 'Cramped split panes; finished threads and dead shells require manual cleanup',
-      r3_wrap: 'High Electron memory footprint coupled with mandatory diff panes and workflows',
-      r3_harb: 'Lightweight Node.js 22 headless daemon; 0ms single-view focus + automatic 24h decluttering',
-      r4_dim: 'Memory & Guardrails',
-      r4_tmux: 'No cross-repo persona memory; scripts lack foreground pgid write fencing',
-      r4_wrap: 'Opaque memory storage; nested sub-agents can escalate permissions unpredictably',
-      r4_harb: 'Plain Markdown SOUL/MEMORY; strict server block on agent self-approval & >1-hop recursion',
+      arch_note: 'Want architecture diagrams, wire protocol specs, and security boundaries?',
+      arch_link: 'Read the docs ↗',
 
-      arch_eyebrow: 'ARCHITECTURAL RIGOR',
-      arch_title: '7-Layer Unidirectional DAG & Hard Subprocess Security Boundaries',
-      arch_desc: 'Every build enforces zero circular dependencies and strict layer isolation via tsc -b and dependency-cruiser. Managed background agent subprocesses are blocked at the RPC layer from self-approving tool permissions (agent.approve) or mutating host settings.',
-      dag_l0: 'Zero-dep schemas & wire codecs',
-      dag_l1a: 'Headless VT & fg_pgid fencing',
-      dag_l1b: 'Claude / Codex / AGY / ACP',
-      dag_l2: 'SQLite, Worktree, Bot & Session',
-      dag_l3: 'Auth, E2EE Hub & RPC daemon',
-      dag_l4: 'Unix Socket CLI & Web Workbench',
+      qs_title: 'Deploy locally in 60 seconds',
+      qs_desc: 'No cloud account or external database. Every repo and session stays on your hardware.',
+      qs_t1: 'Install & Start',
+      qs_t2: 'CLI Usage',
+      qs_req: 'Requirements',
+      qs_py: 'Recommended (POSIX PTY)',
 
-      qs_eyebrow: 'QUICK START',
-      qs_title: 'Up and running locally in under a minute. Your code never leaves your machines.',
-      qs_desc: 'Built on Node.js 22 native node:sqlite — zero external databases, zero cloud accounts required.',
-      qs_tab_1: '1. Install & Launch',
-      qs_tab_2: '2. CLI Automation',
-      qs_tab_3: '3. Daemon & Plugins',
-      qs_tab_4: '4. Companion agent-tools',
-      qs_req_title: 'Prerequisites',
-      qs_req_py: 'Recommended (zero-build POSIX PTY)',
-      qs_tip: 'Tip: Run <code class="mono">pnpm --filter @harbor/cli link --global</code> to launch <code class="mono">harbor start</code> from anywhere.',
-
-      eco_eyebrow: 'ITHARBORS ECOSYSTEM',
-      eco_title: 'An open-source engineering suite for local-first AI agents.',
-      eco_desc: 'Alongside Harbors, itharbors maintains cross-platform computer automation CLIs and modular TypeScript runtime foundations under permissive licenses.',
-      eco_at_desc: 'Seven standalone cross-platform CLIs and eight Agent Skills giving coding agents structured JSON control over browsers, native desktop windows, OCR, Office documents, and media across macOS, Windows, and Linux.',
-      at_1: 'Browse, fill forms & extract Markdown',
-      at_2: 'Native windows, UI controls & clipboard',
-      at_3: 'Screenshots, local OCR & mouse/keyboard',
-      at_4: 'PDF/Office I/O, screen recording & alerts',
-      eco_mag_desc: 'Host-agnostic plugin runtime for Harbors-compatible Node.js 22.13+ ESM applications — featuring validated manifests, deterministic lifecycle transitions, and isolated plugin storage.',
-      mag_1: 'Validated runtime & version contracts',
-      mag_2: 'Managed load / activate / dispose',
-      mag_3: 'Plugin-scoped isolated persistence',
-      lib_ui: 'Lightweight Web UI primitives and an interactive node graph editor.',
-      lib_struct: 'Zero-dependency TypeScript data structures, event bus, and task schedulers.',
-      lib_mod: 'Minimal zero-dependency module lifecycle and state management.',
-      lib_wf: 'Declarative multi-package workspace and build pipeline runner.',
-
-      footer_desc: 'Local-first multi-host, multi-agent workbench and persistent terminal. Native CLI fidelity with complete local code sovereignty.',
-      f_col_prod: 'Product',
-      f_qs: 'Quick Start',
-      f_col_eco: 'Repositories',
-      f_col_docs: 'Documentation',
-      f_kb: 'Architecture & Design Docs',
-      footer_copy: 'Apache-2.0 &amp; MIT Open Source · Built and maintained by <a href="https://github.com/VisualSJ" target="_blank" rel="noreferrer">Sijie Wang (@VisualSJ)</a>'
+      f_docs: 'Docs',
+      footer_copy: 'Apache-2.0 License'
     }
   };
 
-  /* ==========================================================================
-     2. Interactive Workbench State
-     ========================================================================== */
+  var HTML_KEYS = { m_b1: true, m_b2: true, footer_copy: true };
+  var MODES = ['Plan', 'Accept Edits', 'Auto', 'Turbo'];
+  var DESKTOP_DESIGN_W = 1060;
+  var MOBILE_AUTO_BP = 900;
+  var userPickedViewport = false;
+
   var state = {
     lang: document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh',
     theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
-    scenario: 'chat',       // 'chat' | 'terminal' | 'bot' | 'tasks'
-    viewport: 'desktop',    // 'desktop' | 'mobile'
+    scenario: 'chat',
+    viewport: window.innerWidth < MOBILE_AUTO_BP ? 'mobile' : 'desktop',
     focusMode: false,
     sideOpen: false,
     quotedToMain: false,
     toolApproved: false,
-    permMode: 'Accept Edits',
+    modeIdx: 2, // 'Auto' (matches live screenshot)
     botFoldOpen: false,
     termHistory: [],
     taskDone: { t1: false, t2: false, t3: true },
-    phoneView: 'chat',      // 'chat' | 'term'
-    phonePtyControl: true,
+    phoneView: 'chat',
     phoneLastKey: 'pnpm check:arch',
     activeQs: 'launch'
   };
 
-  var HTML_KEYS = { qs_tip: true, footer_copy: true };
-
-  /* ==========================================================================
-     3. Toast & Clipboard Utility
-     ========================================================================== */
+  /* Toast & Clipboard */
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
 
@@ -397,12 +218,10 @@
     toastEl.textContent = msg;
     toastEl.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      toastEl.hidden = true;
-    }, 2000);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 1900);
   }
 
-  function copyToClipboard(text) {
+  function copyText(text) {
     var dict = I18N[state.lang] || I18N.zh;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
@@ -422,399 +241,317 @@
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    try {
-      document.execCommand('copy');
-      showToast(msg);
-    } catch (e) {}
+    try { document.execCommand('copy'); showToast(msg); } catch (e) {}
     document.body.removeChild(ta);
   }
 
-  /* ==========================================================================
-     4. Render Interactive Desktop Workbench (Col 2 + Col 3)
-     ========================================================================== */
-  function renderDesktopWorkbench() {
+  /* Pill composer helper matching live Harbors */
+  function composerHtml(placeholder) {
+    var mode = MODES[state.modeIdx];
+    var modeCls = 'hb-mode-chip' + (mode === 'Turbo' ? ' turbo' : '');
+    var quoteHtml = state.quotedToMain
+      ? '<div class="hb-quote-strip"><span>❝ ' + (state.lang === 'zh' ? '引用：fenced-write.ts 前台进程组校验' : 'Quote: fenced-write.ts pgid check') + '</span><button id="wb-clear-quote" type="button" style="border:0;background:transparent;color:inherit;cursor:pointer;">✕</button></div>'
+      : '';
+    return (
+      '<div class="hb-composer-wrap">' +
+        quoteHtml +
+        '<div class="hb-pill-composer">' +
+          '<button class="hb-attach-btn" type="button" aria-label="Attach">' +
+            '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10.8 4.4L5.6 9.6a1.7 1.7 0 0 0 2.4 2.4l5.6-5.6a3.1 3.1 0 0 0-4.4-4.4L3.6 7.6a4.5 4.5 0 0 0 6.4 6.4l3.6-3.6"></path></svg>' +
+          '</button>' +
+          '<span class="hb-composer-placeholder">' + placeholder + '</span>' +
+          '<button id="wb-mode-cycle" class="' + modeCls + '" type="button" title="Click to switch mode">' + mode + '</button>' +
+          '<button id="wb-send-demo" class="hb-send-circle" type="button" aria-label="Send">↑</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  /* Render Desktop 3-Column Workbench */
+  var desktopViewportEl = document.getElementById('wb-desktop-viewport');
+  var desktopStageEl = document.getElementById('wb-desktop-stage');
+  var mobileStageEl = document.getElementById('wb-mobile-stage');
+
+  function syncDesktopScale() {
+    if (!desktopViewportEl || !desktopStageEl) return;
+    if (state.viewport !== 'desktop') {
+      desktopViewportEl.classList.remove('is-scaled');
+      desktopViewportEl.style.height = '';
+      return;
+    }
+    var availW = desktopViewportEl.clientWidth;
+    if (availW > 0 && availW < DESKTOP_DESIGN_W) {
+      var scale = availW / DESKTOP_DESIGN_W;
+      desktopStageEl.style.width = DESKTOP_DESIGN_W + 'px';
+      desktopStageEl.style.transform = 'scale(' + scale + ')';
+      desktopViewportEl.classList.add('is-scaled');
+      desktopViewportEl.style.height = Math.ceil(desktopStageEl.offsetHeight * scale) + 'px';
+    } else {
+      desktopViewportEl.classList.remove('is-scaled');
+      desktopViewportEl.style.height = '';
+      desktopStageEl.style.width = '';
+      desktopStageEl.style.transform = '';
+    }
+  }
+
+  function renderDesktop() {
     var zh = state.lang === 'zh';
-    var urlEl = document.getElementById('wb-chrome-url');
     var col2Head = document.getElementById('wb-col2-heading');
     var col2List = document.getElementById('wb-col2-list');
     var mainTitle = document.getElementById('wb-main-title');
-    var mainBadge = document.getElementById('wb-main-badge');
-    var primaryPane = document.getElementById('wb-primary-pane');
+    var mainScope = document.getElementById('wb-main-scope');
+    var pane = document.getElementById('wb-primary-pane');
     var sideBtn = document.getElementById('wb-side-toggle');
     var canvasWrap = document.getElementById('wb-canvas-wrap');
 
-    // Sync scenario tabs & Col 1 active highlight
     document.querySelectorAll('.scenario-tab').forEach(function (btn) {
       var active = btn.getAttribute('data-scenario') === state.scenario;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
     });
 
-    document.querySelectorAll('.wb-scope-row').forEach(function (row, idx) {
-      row.classList.remove('active');
-      if (state.scenario === 'tasks' && idx === 0) row.classList.add('active');
-      if (state.scenario === 'bot' && idx === 1) row.classList.add('active');
-      if (state.scenario === 'chat' && idx === 3) row.classList.add('active');
-      if (state.scenario === 'terminal' && idx === 4) row.classList.add('active');
+    // Highlight Col 1 active item
+    document.querySelectorAll('.hb-scope-card, .hb-nav-row').forEach(function (el) {
+      el.classList.remove('active');
     });
+    if (state.scenario === 'bot') {
+      var botCard = document.querySelector('.hb-scope-card[data-goto-scenario="bot"]');
+      if (botCard) botCard.classList.add('active');
+    } else if (state.scenario === 'tasks') {
+      var taskNav = document.querySelector('.hb-nav-row[data-goto-scenario="tasks"]');
+      if (taskNav) taskNav.classList.add('active');
+    } else {
+      var projCard = document.querySelector('.hb-scope-card[data-goto-scenario="chat"]');
+      if (projCard) projCard.classList.add('active');
+    }
 
-    // Side Q&A panel only shown on chat scenario when toggled
     var showSide = state.scenario === 'chat' && state.sideOpen;
     canvasWrap.classList.toggle('side-open', showSide);
-    document.getElementById('wb-shell').classList.toggle('side-active', showSide);
     sideBtn.hidden = state.scenario !== 'chat';
     sideBtn.classList.toggle('active', showSide);
+    pane.style.padding = '';
 
     if (state.scenario === 'chat') {
-      urlEl.textContent = 'http://127.0.0.1:4310/#project/harbors/sess_arch_01';
       col2Head.textContent = 'harbors';
-      mainTitle.textContent = zh ? '校验 7 层架构门禁与 PTY 围栏' : 'Verify 7-layer DAG gate & PTY write fence';
-      mainBadge.textContent = 'main';
-      mainBadge.hidden = false;
+      mainTitle.textContent = zh ? '检查连接时效性' : 'Check connection expiry';
+      mainScope.textContent = 'harbors';
 
       col2List.innerHTML = [
-        '<div class="wb-group-label">' + (zh ? (state.toolApproved ? '会话' : '待处理 · 1') : (state.toolApproved ? 'SESSIONS' : 'PENDING · 1')) + '</div>',
-        '<button class="wb-list-item active" type="button" data-sub-go="chat">',
-        '  <span class="s-dot ' + (state.toolApproved ? 'ok' : 'warn') + '"></span>',
-        '  <span>' + (zh ? '校验 7 层架构门禁' : 'Verify 7-layer DAG gate') + '</span>',
+        '<div class="hb-group-head"><span>' + (zh ? '会话' : 'Sessions') + '</span><span class="hb-sec-num">4</span></div>',
+        '<button class="hb-sess-card active" type="button" data-sub-go="chat">',
+        '  <span class="hb-sess-title">' + (zh ? '检查连接时效性' : 'Check connection expiry') + '</span>',
+        '  <span class="hb-sess-time">' + (zh ? '3分钟前' : '3m') + '</span>',
         '</button>',
-        '<button class="wb-list-item" type="button" data-sub-go="chat-2">',
-        '  <span class="s-dot muted"></span>',
-        '  <span>' + (zh ? '补充自定义 Adapter 测试' : 'Add custom Adapter tests') + '</span>',
+        '<div class="hb-sub-row">↳ ' + (zh ? '已完成 1 个委派' : '1 completed delegation') + '</div>',
+        '<button class="hb-sess-card" type="button" data-sub-go="chat">',
+        '  <span class="hb-sess-title">' + (zh ? '整理远端连接状态' : 'Refine remote status') + '</span>',
+        '  <span class="hb-sess-time">' + (zh ? '34分钟前' : '34m') + '</span>',
         '</button>',
-        '<div class="wb-group-label">' + (zh ? '终端' : 'TERMINALS') + '</div>',
-        '<button class="wb-list-item" type="button" data-sub-go="terminal">',
+        '<button class="hb-sess-card" type="button" data-sub-go="terminal">',
         '  <span class="s-dot ok"></span>',
-        '  <span class="mono">&gt;_ zsh · pnpm test</span>',
-        '  <span class="wb-item-meta">18h</span>',
+        '  <span class="hb-sess-title mono">&gt;_ zsh</span>',
+        '  <span class="hb-sess-time">18h</span>',
         '</button>',
-        '<div class="wb-group-label">' + (zh ? '收纳' : 'AUTO-SETTLED') + '</div>',
-        '<div class="wb-fold-row">' + (zh ? '▸ 已完成委派 (3)' : '▸ Completed Delegations (3)') + '</div>',
-        '<div class="wb-fold-row">' + (zh ? '▸ 更早 (4 · 满 24h 自动收拢)' : '▸ Earlier (4 · 24h auto-settled)') + '</div>'
+        '<div class="hb-section-fold"><span>▸ ' + (zh ? '更早' : 'Earlier') + '</span><span class="hb-sec-num">2</span></div>',
+        '<div class="hb-section-fold"><span>▸ ' + (zh ? '已归档' : 'Archived') + '</span><span class="hb-sec-num">6</span></div>'
       ].join('');
 
-      var approvalHtml = state.toolApproved
-        ? '<div class="wb-approval-card approved">' +
-            '<div class="wb-approval-info">' +
-              '<span class="wb-approval-title">' + (zh ? '✓ 已由人工批准执行 · 零提示词注入原厂会话' : '✓ Approved by human · Zero-injection native session') + '</span>' +
-              '<span class="wb-approval-cmd">$ pnpm check:arch  →  7 packages validated, 0 violations (0.84s)</span>' +
-            '</div>' +
-          '</div>'
-        : '<div class="wb-approval-card">' +
-            '<div class="wb-approval-info">' +
-              '<span class="wb-approval-title">' + (zh ? '⚡ 原生工具权限确认（后台子进程严禁自批）' : '⚡ Native Tool Permission Request (Human-only)') + '</span>' +
-              '<span class="wb-approval-cmd">Bash · pnpm check:arch</span>' +
-            '</div>' +
-            '<div class="wb-approve-actions">' +
-              '<button id="wb-approve-btn" class="wb-btn-allow" type="button">' + (zh ? '允许执行' : 'Allow') + '</button>' +
-            '</div>' +
-          '</div>';
+      var approval = state.toolApproved
+        ? '<div class="hb-approval-bar approved"><span>✓ ' + (zh ? '已执行：pnpm check:arch — 0 violations (0.8s)' : 'Ran: pnpm check:arch — 0 violations (0.8s)') + '</span></div>'
+        : '<div class="hb-approval-bar"><span>⚡ <span class="mono">Bash · pnpm check:arch</span></span><button id="wb-approve-btn" class="hb-approve-btn" type="button">' + (zh ? '允许执行' : 'Allow') + '</button></div>';
 
-      var quotePillHtml = state.quotedToMain
-        ? '<div class="wb-quote-pill-bar">' +
-            '<span>❝ ' + (zh ? '引用自 /btw 旁路问答：fg_pgid 写入前强校验前台进程组' : 'Quoted from /btw: fg_pgid verified before PTY write') + '</span>' +
-            '<button id="wb-clear-quote" type="button" style="border:0;background:transparent;color:inherit;cursor:pointer;">✕</button>' +
-          '</div>'
-        : '';
-
-      var modes = ['Plan', 'Request Review', 'Accept Edits', 'Auto', 'Turbo'];
-      var modeButtons = modes.map(function (m) {
-        var cls = 'wb-mode-btn' + (state.permMode === m ? ' active' : '');
-        return '<button class="' + cls + '" type="button" data-mode="' + m + '">' + m + '</button>';
-      }).join('');
-
-      primaryPane.innerHTML = [
-        '<div class="wb-chat-stream">',
-        '  <div class="wb-user-msg">',
-        '    <div class="wb-inline-quote">&gt; contracts/ → pty/ → core/ → server/</div>',
-        '    <div>' + (zh ? '给 PTY 补上 fg_pgid 围栏写入校验，并跑一遍 7 层架构依赖门禁。' : 'Add fg_pgid write fencing to PTY and verify the 7-layer architecture gate.') + '</div>',
-        '  </div>',
-        '  <div class="wb-agent-msg">',
-        '    <div class="wb-agent-header">',
-        '      <span>Claude Code</span>',
-        '      <span class="wb-engine-tag">claude-sonnet-4-6 · 0% prompt injection</span>',
-        '      <button id="wb-inline-btw" class="wb-side-pill" type="button" style="margin-left:auto;height:22px;font-size:11px;">' + (zh ? '划词旁路问 /btw' : 'Try /btw Side Q&A') + '</button>',
+      pane.innerHTML = [
+        '<div class="hb-stream">',
+        '  <div class="hb-user-bubble">' + (zh ? '检查连接过期提示，并确认终端写入防误触是否生效。' : 'Check invite expiry UX and verify the terminal write guard.') + '</div>',
+        '  <div class="hb-agent-block">',
+        '    <h4>' + (zh ? '一、已完成修改' : '1. Summary of changes') + '</h4>',
+        '    <ul>',
+        '      <li>' + (zh
+                ? '在 <code class="hb-file-chip">nodes.ts</code> 与 <code class="hb-file-chip">LanManager.tsx</code> 补齐过期倒计时与一键重新生成。'
+                : 'Added expiry countdown and one-click regenerate in <code class="hb-file-chip">nodes.ts</code> and <code class="hb-file-chip">LanManager.tsx</code>.') + '</li>',
+        '      <li>' + (zh
+                ? '在 <code class="hb-file-chip">fenced-write.ts</code> 增加前台进程组校验，编辑 vim 时自动拦截后台注入。'
+                : 'Added foreground process-group check in <code class="hb-file-chip">fenced-write.ts</code> to protect active vim sessions.') + '</li>',
+        '    </ul>',
+        '    <div class="hb-code-card">',
+        '      <div class="hb-code-head"><span>pty/internal/fenced-write.ts</span><span style="color:#7ee787">+2 -1</span></div>',
+        '      <div class="hb-diff-line del">- ptyMaster.write(chunk);</div>',
+        '      <div class="hb-diff-line add">+ if (expectedPgid &amp;&amp; probePgid(fd) !== expectedPgid) return { fenced: true };</div>',
+        '      <div class="hb-diff-line add">+ ptyMaster.write(chunk);</div>',
         '    </div>',
-        '    <div class="wb-tool-patch">',
-        '      <div class="wb-patch-head"><span>Edit · pty/internal/fenced-write.ts</span><span style="color:var(--ok-fg)">+4 -1</span></div>',
-        '      <div class="wb-diff-line wb-diff-del">- ptyMaster.write(chunk);</div>',
-        '      <div class="wb-diff-line wb-diff-add">+ if (expectedPgid &amp;&amp; probeForegroundPgid(fd) !== expectedPgid) return { fenced: true };</div>',
-        '      <div class="wb-diff-line wb-diff-add">+ ptyMaster.write(chunk);</div>',
-        '    </div>',
-        approvalHtml,
+        approval,
         '  </div>',
         '</div>',
-        '<div class="wb-composer-box">',
-        quotePillHtml,
-        '  <div class="wb-composer-input">',
-        '    <span>' + (zh ? '输入消息，支持 / 技能、@ 文件补全与 Tab 幽灵续写…' : 'Message agent — supports / skills, @ files, and Tab ghost text…') + '</span>',
-        '    <span class="mono" style="font-size:11px;color:var(--text-faint)">Shift+Tab</span>',
-        '  </div>',
-        '  <div class="wb-composer-controls">',
-        '    <div class="wb-mode-group">' + modeButtons + '</div>',
-        '    <span class="wb-send-pill">⏎ ' + (zh ? '发送' : 'Send') + '</span>',
-        '  </div>',
-        '</div>'
+        composerHtml(zh ? '向 Agent 提问…' : 'Ask Agent…')
       ].join('');
 
-      var approveBtn = document.getElementById('wb-approve-btn');
-      if (approveBtn) {
-        approveBtn.addEventListener('click', function () {
-          state.toolApproved = true;
-          renderDesktopWorkbench();
-        });
-      }
-      var inlineBtw = document.getElementById('wb-inline-btw');
-      if (inlineBtw) {
-        inlineBtw.addEventListener('click', function () {
-          state.sideOpen = !state.sideOpen;
-          renderDesktopWorkbench();
-        });
-      }
-      var clearQuote = document.getElementById('wb-clear-quote');
-      if (clearQuote) {
-        clearQuote.addEventListener('click', function () {
-          state.quotedToMain = false;
-          renderDesktopWorkbench();
-        });
-      }
-      primaryPane.querySelectorAll('.wb-mode-btn').forEach(function (b) {
-        b.addEventListener('click', function () {
-          state.permMode = b.getAttribute('data-mode');
-          renderDesktopWorkbench();
-        });
-      });
+      var ab = document.getElementById('wb-approve-btn');
+      if (ab) ab.addEventListener('click', function () { state.toolApproved = true; renderDesktop(); });
 
     } else if (state.scenario === 'terminal') {
-      urlEl.textContent = 'http://127.0.0.1:4310/#project/feat-fenced-pty/term_01';
-      col2Head.textContent = 'feat/fenced-pty';
-      mainTitle.textContent = 'zsh — @xterm/headless PTY';
-      mainBadge.textContent = 'fg_pgid: 48210';
-      mainBadge.hidden = false;
+      col2Head.textContent = 'harbors';
+      mainTitle.textContent = 'zsh';
+      mainScope.textContent = zh ? '持久终端 · 存活 18h' : 'Persistent PTY · up 18h';
+      pane.style.padding = '0';
 
       col2List.innerHTML = [
-        '<div class="wb-group-label">' + (zh ? '会话' : 'SESSIONS') + '</div>',
-        '<button class="wb-list-item" type="button" data-sub-go="chat">',
+        '<div class="hb-group-head"><span>' + (zh ? '终端' : 'Terminals') + '</span><span class="hb-sec-num">1</span></div>',
+        '<button class="hb-sess-card active" type="button">',
         '  <span class="s-dot ok"></span>',
-        '  <span>' + (zh ? '切回 Agent 原生对话 (0ms)' : 'Switch to Native Chat (0ms)') + '</span>',
+        '  <span class="hb-sess-title mono">&gt;_ zsh · pnpm test</span>',
+        '  <span class="hb-sess-time">live</span>',
         '</button>',
-        '<div class="wb-group-label">' + (zh ? '持久终端 · 存活' : 'PERSISTENT TERMINALS') + '</div>',
-        '<button class="wb-list-item active" type="button">',
-        '  <span class="s-dot ok"></span>',
-        '  <span class="mono">&gt;_ zsh · pnpm check</span>',
-        '  <span class="wb-item-meta">live</span>',
-        '</button>',
-        '<div class="wb-fold-row">' + (zh ? '▸ 更早 (2 · 已退出只读终端自动收拢)' : '▸ Earlier (2 · exited read-only PTYs)') + '</div>'
+        '<div class="hb-group-head" style="margin-top:8px;"><span>' + (zh ? '会话' : 'Sessions') + '</span></div>',
+        '<button class="hb-sess-card" type="button" data-sub-go="chat">',
+        '  <span class="hb-sess-title">' + (zh ? '检查连接时效性' : 'Check connection expiry') + '</span>',
+        '  <span class="hb-sess-time">' + (zh ? '3分钟前' : '3m') + '</span>',
+        '</button>'
       ].join('');
 
-      var extraLines = state.termHistory.map(function (entry) {
-        return '<div><span class="term-line-ok">➜</span> <span class="term-line-cyan">feat/fenced-pty</span> $ ' + entry.cmd + '</div>' +
-               '<div class="term-line-muted">' + entry.out + '</div>';
+      var extra = state.termHistory.map(function (e) {
+        return '<div><span class="term-ok">➜</span> <span class="term-cyan">harbors</span> $ ' + e.cmd + '</div><div class="term-muted">' + e.out + '</div>';
       }).join('');
 
-      primaryPane.style.padding = '0';
-      primaryPane.innerHTML = [
-        '<div class="wb-terminal-canvas">',
+      pane.innerHTML = [
+        '<div class="wb-term-view">',
         '  <div>',
-        '    <div class="term-line-muted"># ' + (zh ? '服务端 @xterm/headless 实时屏幕快照 · 刷新网页或合盖重连零丢帧' : 'Server-side @xterm/headless live VT snapshot · survives browser reloads') + '</div>',
-        '    <div><span class="term-line-ok">➜</span> <span class="term-line-cyan">harbors</span> $ harbor ws create feat/fenced-pty --base main</div>',
-        '    <div class="term-line-muted">✓ Created isolated Git worktree at ~/.harbor/worktrees/feat-fenced-pty (4-layer delete guard active)</div>',
-        '    <div><span class="term-line-ok">➜</span> <span class="term-line-cyan">feat/fenced-pty</span> $ pnpm check</div>',
-        '    <div class="term-line-muted">✓ tsc -b (7 packages) · ✓ depcruise 7-layer DAG (0 violations) · ✓ vitest (all green in 14.2s)</div>',
-        extraLines,
+        '    <div class="term-muted"># ' + (zh ? '关网页、合盖、重启服务，这个终端依然活着' : 'Survives reloads, lid closes, and daemon restarts') + '</div>',
+        '    <div><span class="term-ok">➜</span> <span class="term-cyan">harbors</span> $ harbor ws create feat/pty-guard</div>',
+        '    <div class="term-muted">✓ Created isolated worktree at ~/.harbor/worktrees/feat-pty-guard</div>',
+        '    <div><span class="term-ok">➜</span> <span class="term-cyan">harbors</span> $ pnpm check</div>',
+        '    <div class="term-muted">✓ build · ✓ check:arch · ✓ vitest (all green)</div>',
+        extra,
         '  </div>',
-        '  <div class="term-quick-bar">',
-        '    <span style="font-size:11px;color:#8e96a6;">' + (zh ? '点击试跑命令：' : 'Run live demo command:') + '</span>',
-        '    <button class="term-run-btn" type="button" data-tcmd="status">harbor daemon status</button>',
-        '    <button class="term-run-btn" type="button" data-tcmd="ws">harbor ws list</button>',
-        '    <button class="term-run-btn" type="button" data-tcmd="arch">pnpm check:arch</button>',
+        '  <div class="term-bar">',
+        '    <span class="term-muted" style="font-size:11px;">' + (zh ? '点一下试跑：' : 'Try:') + '</span>',
+        '    <button class="term-btn" type="button" data-tcmd="status">harbor daemon status</button>',
+        '    <button class="term-btn" type="button" data-tcmd="ws">harbor ws list</button>',
         '  </div>',
         '</div>'
       ].join('');
 
-      primaryPane.querySelectorAll('.term-run-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var key = btn.getAttribute('data-tcmd');
+      pane.querySelectorAll('.term-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-tcmd');
           var map = {
-            status: { cmd: 'harbor daemon status', out: 'daemon: running (pid 4108, uptime 6d 14h) · sqlite: WAL ok · sessions: 4 persistent · pty: 2 attached' },
-            ws: { cmd: 'harbor ws list', out: '1. harbors (main · mac-studio)   2. feat/fenced-pty (worktree · clean)   3. api-gateway (main · linux-dev)' },
-            arch: { cmd: 'pnpm check:arch', out: '✓ contracts → pty / agent-adapters → core → server → cli / frontend (0 violations)' }
+            status: { cmd: 'harbor daemon status', out: 'running (uptime 6d 14h) · 3 chats · 1 active PTY' },
+            ws: { cmd: 'harbor ws list', out: '1. harbors (main · mac)   2. feat/pty-guard (worktree · clean)' }
           };
-          state.termHistory = state.termHistory.slice(-2).concat([map[key]]);
-          renderDesktopWorkbench();
+          state.termHistory = state.termHistory.slice(-2).concat([map[k]]);
+          renderDesktop();
         });
       });
-      return;
 
     } else if (state.scenario === 'bot') {
-      primaryPane.style.padding = '';
-      urlEl.textContent = 'http://127.0.0.1:4310/#bot/arch-partner/sess_orchestrate';
-      col2Head.textContent = zh ? '架构搭档' : 'Arch Partner';
-      mainTitle.textContent = zh ? '跨仓协议对齐与远端节点回归验证' : 'Cross-repo contract sync & remote regression';
-      mainBadge.textContent = 'SOUL.md · MEMORY.md';
-      mainBadge.hidden = false;
+      col2Head.textContent = zh ? '研发 RD' : 'Eng RD';
+      mainTitle.textContent = zh ? '跨机测试回归' : 'Cross-host regression';
+      mainScope.textContent = zh ? '研发 RD' : 'Eng RD';
 
-      var foldedWorkersHtml = state.botFoldOpen
-        ? '<div class="wb-list-item indented"><span class="s-dot muted"></span><span>' + (zh ? '✓ 已完成：核对 wire 二进制帧头' : '✓ Done: Verify wire frame header') + '</span></div>' +
-          '<div class="wb-list-item indented"><span class="s-dot muted"></span><span>' + (zh ? '✓ 已完成：生成 ADR-0018 摘要' : '✓ Done: Summarize ADR-0018') + '</span></div>' +
-          '<div class="wb-list-item indented"><span class="s-dot muted"></span><span>' + (zh ? '✓ 已完成：清理旧版测试快照' : '✓ Done: Prune stale test snapshots') + '</span></div>'
+      var folded = state.botFoldOpen
+        ? '<div class="hb-sub-row">✓ ' + (zh ? '核对帧头协议' : 'Verified frame header') + '</div>'
         : '';
 
       col2List.innerHTML = [
-        '<div class="wb-group-label">' + (zh ? '会话 · 活跃露出 / 完结折叠' : 'SESSIONS · AUTO-FOLDED') + '</div>',
-        '<button class="wb-list-item active" type="button">',
-        '  <span class="s-dot run"></span>',
-        '  <span>' + (zh ? '跨仓协议对齐与派发' : 'Cross-repo contract sync') + '</span>',
+        '<div class="hb-group-head"><span>' + (zh ? '会话' : 'Sessions') + '</span><span class="hb-sec-num">6</span></div>',
+        '<button class="hb-sess-card active" type="button">',
+        '  <span class="hb-sess-title">' + (zh ? '跨机测试回归' : 'Cross-host regression') + '</span>',
+        '  <span class="hb-sess-time">' + (zh ? '14分钟前' : '14m') + '</span>',
         '</button>',
-        '<div class="wb-list-item indented">',
-        '  <span class="s-dot run"></span>',
-        '  <span>' + (zh ? '⚙ Worker · Codex (harbors)' : '⚙ Worker · Codex (harbors)') + '</span>',
-        '</div>',
-        '<div class="wb-list-item indented">',
-        '  <span class="s-dot ok"></span>',
-        '  <span>' + (zh ? '↗ 1 跳委派 · @linux 发布巡检' : '↗ 1-Hop · @linux Release Bot') + '</span>',
-        '</div>',
-        '<button id="wb-toggle-fold" class="wb-fold-row" type="button">',
-        '  <span>' + (state.botFoldOpen ? '▾ ' : '↳ ') + (zh ? '已完成 3 个委派（点击展开/收拢）' : '3 completed delegations (click to toggle)') + '</span>',
+        '<button id="wb-fold-btn" class="hb-sub-row" type="button">' + (state.botFoldOpen ? '▾ ' : '↳ ') + (zh ? '已完成 1 个委派' : '1 completed delegation') + '</button>',
+        folded,
+        '<button class="hb-sess-card" type="button">',
+        '  <span class="hb-sess-title">' + (zh ? '前端布局整理' : 'Frontend layout pass') + '</span>',
+        '  <span class="hb-sess-time">' + (zh ? '44分钟前' : '44m') + '</span>',
         '</button>',
-        foldedWorkersHtml,
-        '<div class="wb-group-label">' + (zh ? '更早' : 'EARLIER') + '</div>',
-        '<div class="wb-fold-row">' + (zh ? '▸ 更早 (6 · 查看历史原地高亮不跳位)' : '▸ Earlier (6 · in-place highlight without jumping)') + '</div>'
+        '<div class="hb-section-fold"><span>▸ ' + (zh ? '更早' : 'Earlier') + '</span><span class="hb-sec-num">2</span></div>'
       ].join('');
 
-      primaryPane.innerHTML = [
-        '<div class="wb-chat-stream">',
-        '  <div class="wb-user-msg">' + (zh
-            ? '按 MEMORY.md 里的分层规范更新本机 harbors 的契约字段，并让 linux 开发机上的「发布巡检」Bot 跑一次集成回归。'
-            : 'Update local harbors contracts per MEMORY.md rules, and ask Release Bot on linux-dev to run integration tests.') +
-        '  </div>',
-        '  <div class="wb-agent-msg">',
-        '    <div class="wb-agent-header">',
-        '      <span>' + (zh ? '狐 架构搭档 (Persistent Bot)' : 'Arch Partner (Persistent Bot)') + '</span>',
-        '      <span class="wb-engine-tag">MEMORY.md synced · 1-Hop Guard</span>',
-        '    </div>',
-        '    <p style="margin:0">' + (zh
-            ? '已读取长期记忆：保持 contracts 零外部依赖。我已自动启动 1 个同机隔离 Worktree Worker，并向在线主机 @linux-dev 的「发布巡检」发起 1 跳异步委派（无需人工填表启动 Worker）：'
-            : 'Loaded MEMORY.md: keeping @harbor/contracts zero-dependency. Dispatched 1 local isolated Worktree Worker and 1-hop delegation to @linux-dev / Release Bot:') +
-        '    </p>',
-        '    <div class="mini-kv-list">',
-        '      <div class="mini-kv"><span>⚙ Local Worker · feat/wire-v2 (Codex)</span><span style="color:var(--run-fg)">' + (zh ? '继承当前会话权限 · 运行中' : 'Inherits session mode · Running') + '</span></div>',
-        '      <div class="mini-kv"><span>↗ Remote Bot · @linux-dev / ' + (zh ? '发布巡检' : 'Release Bot') + '</span><span style="color:var(--ok-fg)">' + (zh ? 'Outbox 已回报：142 tests passed' : 'Outbox returned: 142 tests passed') + '</span></div>',
-        '    </div>',
+      pane.innerHTML = [
+        '<div class="hb-stream">',
+        '  <div class="hb-user-bubble">' + (zh ? '按我们的规范更新接口字段，并让 linux 机器跑一次测试。' : 'Update the API fields per our rules and run tests on the Linux box.') + '</div>',
+        '  <div class="hb-agent-block">',
+        '    <h4>' + (zh ? '已自动派发' : 'Dispatched') + '</h4>',
+        '    <ul>',
+        '      <li>' + (zh ? '本机隔离分支：<code class="hb-file-chip">feat/api-v2</code> — 正在运行' : 'Local worktree: <code class="hb-file-chip">feat/api-v2</code> — running') + '</li>',
+        '      <li>' + (zh ? '远端主机 <code class="hb-file-chip">linux-dev</code> — 全部测试通过' : 'Remote host <code class="hb-file-chip">linux-dev</code> — all tests passed') + '</li>',
+        '    </ul>',
         '  </div>',
         '</div>',
-        '<div class="wb-composer-box">',
-        '  <div class="wb-composer-input">',
-        '    <span>' + (zh ? '继续向常驻搭档交代跨项目指令（输入 @ 直接引用同机项目与协作 Bot）…' : 'Message persistent Bot (type @ to reference projects and peer Bots)…') + '</span>',
-        '    <span class="wb-send-pill">⏎</span>',
-        '  </div>',
-        '</div>'
+        composerHtml(zh ? '继续交代跨项目任务…' : 'Assign another task…')
       ].join('');
 
-      var foldBtn = document.getElementById('wb-toggle-fold');
-      if (foldBtn) {
-        foldBtn.addEventListener('click', function () {
-          state.botFoldOpen = !state.botFoldOpen;
-          renderDesktopWorkbench();
-        });
-      }
+      var fb = document.getElementById('wb-fold-btn');
+      if (fb) fb.addEventListener('click', function () { state.botFoldOpen = !state.botFoldOpen; renderDesktop(); });
 
     } else if (state.scenario === 'tasks') {
-      primaryPane.style.padding = '';
-      urlEl.textContent = 'http://127.0.0.1:4310/#tasks/today';
-      col2Head.textContent = zh ? '任务中心' : 'Task Center';
-      mainTitle.textContent = zh ? '★ 今天' : '★ Today';
-      mainBadge.textContent = zh ? '可选扩展 · 对等漫游账本' : 'Optional Plugin · HLC Roaming';
-      mainBadge.hidden = false;
+      col2Head.textContent = zh ? '任务中心' : 'Tasks';
+      mainTitle.textContent = zh ? '今天' : 'Today';
+      mainScope.textContent = zh ? '可选扩展' : 'Optional';
 
       col2List.innerHTML = [
-        '<button class="wb-list-item" type="button"><span>📥 ' + (zh ? '收件箱' : 'Inbox') + '</span><span class="wb-item-meta">2</span></button>',
-        '<button class="wb-list-item active" type="button"><span>★ ' + (zh ? '今天' : 'Today') + '</span><span class="wb-item-meta" style="color:var(--warn-fg)">2</span></button>',
-        '<button class="wb-list-item" type="button"><span>📅 ' + (zh ? '即将到来' : 'Upcoming') + '</span><span class="wb-item-meta">1</span></button>',
-        '<button class="wb-list-item" type="button"><span>◇ ' + (zh ? '随时' : 'Anytime') + '</span></button>',
-        '<button class="wb-list-item" type="button"><span>⚡ ' + (zh ? '进行中' : 'In Progress') + '</span><span class="wb-item-meta">2</span></button>',
-        '<button class="wb-list-item" type="button"><span>✓ ' + (zh ? '日志' : 'Logbook') + '</span></button>',
-        '<button class="wb-list-item" type="button"><span>↻ ' + (zh ? '循环任务' : 'Recurring') + '</span></button>'
+        '<button class="hb-sess-item" type="button"><span>' + (zh ? '收件箱' : 'Inbox') + '</span><span class="hb-item-count">2</span></button>',
+        '<button class="hb-sess-item active" type="button"><span>' + (zh ? '今天' : 'Today') + '</span><span class="hb-item-count">2</span></button>',
+        '<button class="hb-sess-item" type="button"><span>' + (zh ? '进行中' : 'In Progress') + '</span><span class="hb-item-count">1</span></button>',
+        '<button class="hb-sess-item" type="button"><span>' + (zh ? '已完成' : 'Logbook') + '</span></button>'
       ].join('');
 
-      function taskRowHtml(id, title, pillText, isHot) {
+      function row(id, title, pill, hot) {
         var done = !!state.taskDone[id];
-        return '<div class="wb-task-row' + (done ? ' done' : '') + '" data-task-id="' + id + '">' +
-          '<span class="wb-checkbox">' + (done ? '✓' : '') + '</span>' +
-          '<span class="wb-task-title">' + title + '</span>' +
-          (pillText ? '<span class="wb-bookmark-pill' + (isHot ? ' hot' : '') + '">' + pillText + '</span>' : '') +
+        return '<div class="hb-task-row' + (done ? ' done' : '') + '" data-tid="' + id + '">' +
+          '<span class="hb-check">' + (done ? '✓' : '') + '</span>' +
+          '<span class="hb-task-title">' + title + '</span>' +
+          (pill ? '<span class="hb-task-pill' + (hot ? ' hot' : '') + '">' + pill + '</span>' : '') +
         '</div>';
       }
 
-      primaryPane.innerHTML = [
-        '<div class="wb-task-canvas">',
-        taskRowHtml('t1',
-          zh ? '核对 PTY 前台进程组围栏写入与 7 层架构门禁' : 'Verify PTY fg_pgid write fence & 7-layer DAG gate',
-          zh ? '● 待授权 · 2 个会话' : '● Approval · 2 sessions',
-          true
-        ),
-        '  <div class="wb-task-expanded">',
-        '    <div style="font-size:12.5px;font-weight:600;margin-bottom:6px;">' + (zh ? '原地展开卡（0ms 瞬开 · 跨主机单向会话活书签）' : 'Inline Expanded Card (0ms · Cross-host live session bookmarks)') + '</div>',
-        '    <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">' + (zh
-              ? '任务系统对底层 Agent 100% 零感知、零指令注入；即使远端主机合盖离线，本地任务账本依然 100% 可编辑、可勾选完成。'
-              : 'Zero prompt injection into agents; tasks remain 100% editable offline via SQLite HLC peer roaming.') + '</div>',
-        '    <div class="mini-kv-list">',
-        '      <div class="mini-kv"><span>● @mac-studio / harbors · ' + (zh ? '校验 7 层架构门禁' : 'Verify 7-layer DAG') + '</span><span style="color:var(--warn-fg)">' + (zh ? '等待工具授权 →' : 'Pending approval →') + '</span></div>',
-        '      <div class="mini-kv"><span>● @linux-dev / api-gateway · zsh</span><span style="color:var(--ok-fg)">' + (zh ? '终端存活 · 空闲' : 'PTY alive · Idle') + '</span></div>',
-        '    </div>',
+      pane.innerHTML = [
+        '<div class="hb-stream">',
+        '  <div class="hb-task-list">',
+        row('t1', zh ? '核对连接过期提示与测试' : 'Verify invite expiry UX & tests', zh ? '● 待授权' : '● Approval', true),
+        row('t2', zh ? '整理官网文案与交互预览' : 'Tighten landing page copy & preview', zh ? '今天' : 'Today', false),
+        row('t3', zh ? '验证手机端终端辅助键条' : 'Verify mobile terminal helper keys', zh ? '已完成' : 'Done', false),
         '  </div>',
-        taskRowHtml('t2',
-          zh ? '每日早间架构与依赖健康度只读巡检（日历循环 · Plan 模式双护栏）' : 'Daily morning architecture health check (Calendar recurring · Plan mode guardrails)',
-          zh ? '↻ 工作日 09:00' : '↻ Weekdays 09:00',
-          false
-        ),
-        taskRowHtml('t3',
-          zh ? '验证手机端 390px 双列实色抽屉与终端辅助键条' : 'Verify 390px mobile dual-column solid drawer & terminal keybar',
-          zh ? '已完成' : 'Completed',
-          false
-        ),
         '</div>',
-        '<div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border-subtle);font-size:11.5px;color:var(--text-muted);">',
-        '  <span>' + (zh ? '点击任意任务勾选框体验乐观完成反馈 · 按 N 键 1 秒原地新建' : 'Click any checkbox to toggle completion · Press N for 1s inline creation') + '</span>',
-        '  <span class="mono">pnpm run plugin disable task</span>',
-        '</div>'
+        composerHtml(zh ? '按 N 快速新建任务（不需要可一行命令关掉）…' : 'Press N to add a task (optional plugin)…')
       ].join('');
 
-      primaryPane.querySelectorAll('.wb-task-row').forEach(function (row) {
-        row.addEventListener('click', function () {
-          var id = row.getAttribute('data-task-id');
+      pane.querySelectorAll('.hb-task-row').forEach(function (r) {
+        r.addEventListener('click', function () {
+          var id = r.getAttribute('data-tid');
           state.taskDone[id] = !state.taskDone[id];
-          renderDesktopWorkbench();
-          showToast(state.taskDone[id]
-            ? (zh ? '✓ 已标记完成（支持无损保留关联会话撤销）' : '✓ Task completed (bookmarks preserved on undo)')
-            : (zh ? '已恢复为进行中' : 'Reopened task'));
+          renderDesktop();
         });
       });
     }
 
-    if (state.scenario !== 'terminal') {
-      primaryPane.style.padding = '';
-    }
+    // Common composer & sub-nav bindings
+    var mc = document.getElementById('wb-mode-cycle');
+    if (mc) mc.addEventListener('click', function () {
+      state.modeIdx = (state.modeIdx + 1) % MODES.length;
+      renderDesktop();
+    });
+    var sd = document.getElementById('wb-send-demo');
+    if (sd) sd.addEventListener('click', function () {
+      showToast(zh ? '当前为交互演示 · 本地运行 pnpm start 即可真实对话' : 'Interactive demo — run pnpm start locally to chat for real');
+    });
+    var cq = document.getElementById('wb-clear-quote');
+    if (cq) cq.addEventListener('click', function () {
+      state.quotedToMain = false;
+      renderDesktop();
+    });
 
-    // Sub-navigation clicks inside Col 2
-    col2List.querySelectorAll('[data-sub-go]').forEach(function (item) {
-      item.addEventListener('click', function () {
-        var target = item.getAttribute('data-sub-go');
-        if (target === 'terminal') {
-          state.scenario = 'terminal';
-          renderDesktopWorkbench();
-        } else if (target === 'chat' || target === 'chat-2') {
-          state.scenario = 'chat';
-          renderDesktopWorkbench();
-        }
+    col2List.querySelectorAll('[data-sub-go]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        state.scenario = el.getAttribute('data-sub-go');
+        renderDesktop();
       });
     });
+
+    syncDesktopScale();
   }
 
-  /* ==========================================================================
-     5. Render Mobile 390px Full-Parity Stage
-     ========================================================================== */
-  function renderMobileStage() {
+  /* Render Mobile View */
+  function renderMobile() {
     var zh = state.lang === 'zh';
     var area = document.getElementById('phone-content-area');
     if (!area) return;
@@ -826,263 +563,233 @@
     if (state.phoneView === 'chat') {
       area.innerHTML = [
         '<div style="padding:14px;display:flex;flex-direction:column;gap:10px;font-size:12.5px;">',
-        '  <div class="wb-user-msg" style="font-size:12px;">' + (zh ? '在手机上检查 feat/fenced-pty 分支测试并切到 Turbo 模式。' : 'Check feat/fenced-pty tests from phone and switch to Turbo mode.') + '</div>',
-        '  <div class="wb-agent-msg" style="font-size:12px;">',
-        '    <div class="wb-agent-header"><span>Claude Code</span><span class="wb-engine-tag">mac-studio</span></div>',
-        '    <div>' + (zh ? '全部 142 项单元与集成测试已通过，工作树干净。底栏随时可切权限或打开 /btw 半屏实色旁路卡。' : 'All 142 unit & E2E tests passed. Switch modes or open /btw solid sheet right below.') + '</div>',
+        '  <div class="hb-user-bubble" style="max-width:88%;font-size:12px;">' + (zh ? '在手机上帮我跑一下测试。' : 'Run the test suite from my phone.') + '</div>',
+        '  <div class="hb-agent-block" style="font-size:12px;">',
+        '    <div>' + (zh ? '全部测试通过，工作树干净。底栏可随时切换权限模式。' : 'All tests passed. Worktree is clean. Switch modes below anytime.') + '</div>',
         '  </div>',
         '</div>',
-        '<div style="padding:10px;border-top:1px solid var(--border-subtle);background:var(--bg-surface);">',
-        '  <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;">',
-        '    <span class="mini-tag">Plan</span>',
-        '    <span class="mini-tag accent">Accept Edits</span>',
-        '    <span class="mini-tag warn">Turbo ▾</span>',
-        '    <span class="mini-tag">/btw</span>',
-        '  </div>',
-        '  <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:8px;background:var(--bg-input);border:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted);">',
-        '    <span>' + (zh ? '向 Agent 提问（支持 / 与 @）…' : 'Message agent (/ & @ supported)…') + '</span>',
-        '    <span style="color:var(--accent-fg);font-weight:700;">↑</span>',
+        '<div style="padding:10px;border-top:1px solid var(--border-subtle);background:var(--bg-rail);">',
+        '  <div class="hb-pill-composer" style="height:38px;">',
+        '    <span class="hb-composer-placeholder" style="padding-left:8px;font-size:12px;">' + (zh ? '向 Agent 提问…' : 'Ask Agent…') + '</span>',
+        '    <span class="hb-mode-chip" style="font-size:11px;">' + MODES[state.modeIdx] + '</span>',
+        '    <span class="hb-send-circle" style="width:26px;height:26px;font-size:12px;">↑</span>',
         '  </div>',
         '</div>'
       ].join('');
     } else {
       area.innerHTML = [
-        '<div style="flex:1;background:#121317;color:#dfe4ed;padding:14px;font-family:var(--font-mono);font-size:11.5px;line-height:1.7;">',
-        '  <div style="color:#7e8594;"># @xterm/headless mobile attach</div>',
-        '  <div><span style="color:#4ade80;">➜</span> harbors $ harbor daemon status</div>',
-        '  <div style="color:#9aa2b2;">daemon: running · 2 hosts paired</div>',
-        '  <div><span style="color:#4ade80;">➜</span> harbors $ <span style="color:#6cb2ff;">' + state.phoneLastKey + '</span><span style="background:#6cb2ff;color:#121317;"> </span></div>',
+        '<div style="flex:1;background:#18181a;color:#dfe4ed;padding:14px;font-family:var(--font-mono);font-size:11.5px;line-height:1.7;">',
+        '  <div style="color:#858796;"># persistent PTY</div>',
+        '  <div><span style="color:#34d399;">➜</span> harbors $ harbor daemon status</div>',
+        '  <div style="color:#9898a3;">running · 2 hosts online</div>',
+        '  <div><span style="color:#34d399;">➜</span> harbors $ <span style="color:#89c2ff;">' + state.phoneLastKey + '</span></div>',
         '</div>',
-        '<div>',
-        '  <div class="phone-keybar">',
-        '    <button class="phone-key" type="button" data-pkey="Esc">Esc</button>',
-        '    <button class="phone-key" type="button" data-pkey="Tab">Tab</button>',
-        '    <button class="phone-key" type="button" data-pkey="^C">Ctrl+C</button>',
-        '    <button class="phone-key" type="button" data-pkey="↑">↑</button>',
-        '    <button class="phone-key" type="button" data-pkey="↓">↓</button>',
-        '    <button class="phone-key" type="button" data-pkey="←">←</button>',
-        '    <button class="phone-key" type="button" data-pkey="→">→</button>',
-        '  </div>',
+        '<div class="phone-keybar">' +
+          ['Esc', 'Tab', '^C', '↑', '↓', '←', '→'].map(function (k) {
+            return '<button class="phone-key" type="button" data-pk="' + k + '">' + k + '</button>';
+          }).join('') +
         '</div>'
       ].join('');
 
       area.querySelectorAll('.phone-key').forEach(function (k) {
         k.addEventListener('click', function () {
-          var keyName = k.getAttribute('data-pkey');
-          var samples = {
-            'Esc': 'vim: normal mode [Esc]',
-            'Tab': 'pnpm check:arch',
-            '^C': '^C (SIGINT sent safely)',
-            '↑': 'harbor ws list',
-            '↓': 'harbor session list',
-            '←': 'pnpm test:main',
-            '→': 'harbor daemon restart'
-          };
-          state.phoneLastKey = samples[keyName] || keyName;
-          renderMobileStage();
+          var key = k.getAttribute('data-pk');
+          var map = { Esc: 'vim: normal mode', Tab: 'pnpm check:arch', '^C': '^C', '↑': 'harbor ws list', '↓': 'harbor session list', '←': 'pnpm test', '→': 'harbor daemon restart' };
+          state.phoneLastKey = map[key] || key;
+          renderMobile();
         });
       });
     }
   }
 
-  /* ==========================================================================
-     6. Quick Start Snippets
-     ========================================================================== */
+  /* Quick Start */
   var QS_SNIPPETS = {
     launch: 'git clone https://github.com/itharbors/harbors.git\ncd harbors\npnpm install && pnpm build\npnpm start   # http://127.0.0.1:4310',
-    cli: '# Create an isolated Git worktree and run a zero-injection Codex session\nharbor ws create feat/auth --repo /path/to/repo\nharbor session start --project feat/auth --kind codex --prompt "Inspect build scripts and run tests" --wait',
-    daemon: '# Link harbor CLI globally and manage daemon / optional extensions\npnpm --filter @harbor/cli link --global\nharbor daemon status\nharbor daemon restart          # Preserves active sessions & headless PTYs\npnpm run plugin disable task   # Optional: cleanly disable Task Center',
-    tools: '# Companion cross-platform browser & desktop automation CLIs (macOS / Linux)\ncurl -fsSL https://raw.githubusercontent.com/itharbors/agent-tools/main/install.sh | bash\nchrome-ctl help'
+    cli: 'harbor ws create feat/auth --repo ~/app\nharbor session start --project feat/auth --kind codex --prompt "Run tests" --wait\nharbor daemon status'
   };
 
-  function renderQuickStart() {
-    var codeEl = document.getElementById('qs-code-block');
-    if (codeEl) {
-      codeEl.textContent = QS_SNIPPETS[state.activeQs] || QS_SNIPPETS.launch;
-    }
+  function renderQs() {
+    var el = document.getElementById('qs-code-block');
+    if (el) el.textContent = QS_SNIPPETS[state.activeQs] || QS_SNIPPETS.launch;
     document.querySelectorAll('.qs-tab-btn').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-qs') === state.activeQs);
     });
   }
 
-  /* ==========================================================================
-     7. Language & Theme Switching
-     ========================================================================== */
+  /* Language & Theme */
   function applyLanguage(lang) {
     state.lang = lang === 'en' ? 'en' : 'zh';
     var dict = I18N[state.lang];
     document.documentElement.setAttribute('data-lang', state.lang);
     document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
     document.title = dict.page_title;
-
-    var langBtn = document.getElementById('lang-toggle');
-    if (langBtn) langBtn.textContent = dict.lang_btn;
+    var lb = document.getElementById('lang-toggle');
+    if (lb) lb.textContent = dict.lang_btn;
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      var key = el.getAttribute('data-i18n');
-      if (dict[key] !== undefined) {
-        if (HTML_KEYS[key]) el.innerHTML = dict[key];
-        else el.textContent = dict[key];
+      var k = el.getAttribute('data-i18n');
+      if (dict[k] !== undefined) {
+        if (HTML_KEYS[k]) el.innerHTML = dict[k];
+        else el.textContent = dict[k];
       }
     });
 
     try { localStorage.setItem('harbors-site-lang', state.lang); } catch (e) {}
-    renderDesktopWorkbench();
-    renderMobileStage();
+    renderDesktop();
+    renderMobile();
   }
 
   function applyTheme(theme) {
     state.theme = theme === 'light' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', state.theme);
     var meta = document.getElementById('meta-theme-color');
-    if (meta) meta.setAttribute('content', state.theme === 'light' ? '#f5f6f9' : '#111215');
+    if (meta) meta.setAttribute('content', state.theme === 'light' ? '#eceef2' : '#19191c');
     try { localStorage.setItem('harbors-site-theme', state.theme); } catch (e) {}
   }
 
-  /* ==========================================================================
-     8. Event Bindings
-     ========================================================================== */
-  document.getElementById('lang-toggle').addEventListener('click', function () {
-    applyLanguage(state.lang === 'zh' ? 'en' : 'zh');
-  });
-
-  document.getElementById('theme-toggle').addEventListener('click', function () {
-    applyTheme(state.theme === 'light' ? 'dark' : 'light');
-  });
-
-  document.getElementById('hero-copy-btn').addEventListener('click', function () {
-    copyToClipboard('git clone https://github.com/itharbors/harbors.git && cd harbors && pnpm install && pnpm build && pnpm start');
-  });
-
-  // Scenario tabs
-  document.querySelectorAll('.scenario-tab').forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      state.scenario = tab.getAttribute('data-scenario');
-      if (state.viewport !== 'desktop') {
-        setViewport('desktop');
-      }
-      renderDesktopWorkbench();
-    });
-  });
-
-  // Col 1 scope rows
-  document.querySelectorAll('[data-goto-scenario]').forEach(function (row) {
-    row.addEventListener('click', function () {
-      state.scenario = row.getAttribute('data-goto-scenario');
-      renderDesktopWorkbench();
-    });
-  });
-
-  // Col 2 "+" button resets/opens clean chat
-  document.getElementById('wb-col2-plus').addEventListener('click', function () {
-    state.scenario = 'chat';
-    state.toolApproved = false;
-    renderDesktopWorkbench();
-    showToast(state.lang === 'zh' ? '免弹窗即开原生会话（首条消息懒启动）' : 'Zero-modal native session ready');
-  });
-
-  // Focus mode [◧] button
-  document.getElementById('wb-focus-toggle').addEventListener('click', function () {
-    state.focusMode = !state.focusMode;
-    document.getElementById('wb-shell').classList.toggle('focus-mode', state.focusMode);
-  });
-
-  // /btw Side Q&A toggle & quote back
-  document.getElementById('wb-side-toggle').addEventListener('click', function () {
-    state.sideOpen = !state.sideOpen;
-    renderDesktopWorkbench();
-  });
-
-  document.getElementById('wb-quote-to-main').addEventListener('click', function () {
-    state.quotedToMain = true;
-    state.sideOpen = false;
-    renderDesktopWorkbench();
-  });
-
-  // ⌘K Command Palette inside workbench
-  var cmdkOverlay = document.getElementById('wb-cmdk-overlay');
-  document.getElementById('wb-open-cmdk').addEventListener('click', function () {
-    cmdkOverlay.hidden = false;
-  });
-  document.getElementById('wb-close-cmdk').addEventListener('click', function () {
-    cmdkOverlay.hidden = true;
-  });
-  cmdkOverlay.addEventListener('click', function (e) {
-    if (e.target === cmdkOverlay) cmdkOverlay.hidden = true;
-  });
-  document.querySelectorAll('[data-cmdk-go]').forEach(function (item) {
-    item.addEventListener('click', function () {
-      state.scenario = item.getAttribute('data-cmdk-go');
-      cmdkOverlay.hidden = true;
-      renderDesktopWorkbench();
-    });
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      if (state.viewport === 'desktop') {
-        e.preventDefault();
-        cmdkOverlay.hidden = !cmdkOverlay.hidden;
-      }
-    } else if (e.key === 'Escape') {
-      if (!cmdkOverlay.hidden) cmdkOverlay.hidden = true;
-      else if (state.sideOpen) {
-        state.sideOpen = false;
-        renderDesktopWorkbench();
-      }
-    }
-  });
-
-  // Desktop vs Mobile viewport switcher
+  /* Viewport switcher */
   function setViewport(vp) {
     state.viewport = vp === 'mobile' ? 'mobile' : 'desktop';
     document.querySelectorAll('.vp-btn').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-vp') === state.viewport);
     });
-    document.getElementById('wb-desktop-stage').hidden = state.viewport !== 'desktop';
-    document.getElementById('wb-mobile-stage').hidden = state.viewport !== 'mobile';
+    if (desktopViewportEl) desktopViewportEl.hidden = state.viewport !== 'desktop';
+    if (desktopStageEl) desktopStageEl.hidden = state.viewport !== 'desktop';
+    if (mobileStageEl) mobileStageEl.hidden = state.viewport !== 'mobile';
+    syncDesktopScale();
+    if (state.viewport === 'desktop' && typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(syncDesktopScale);
+    }
   }
+
+  /* Bindings */
+  document.getElementById('lang-toggle').addEventListener('click', function () {
+    applyLanguage(state.lang === 'zh' ? 'en' : 'zh');
+  });
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    applyTheme(state.theme === 'light' ? 'dark' : 'light');
+  });
+  document.getElementById('hero-copy-btn').addEventListener('click', function () {
+    copyText('git clone https://github.com/itharbors/harbors.git && cd harbors && pnpm install && pnpm build && pnpm start');
+  });
+
+  document.querySelectorAll('.scenario-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      state.scenario = tab.getAttribute('data-scenario');
+      if (state.viewport !== 'desktop') {
+        userPickedViewport = true;
+        setViewport('desktop');
+      }
+      renderDesktop();
+    });
+  });
+
+  document.querySelectorAll('[data-goto-scenario]').forEach(function (row) {
+    row.addEventListener('click', function () {
+      state.scenario = row.getAttribute('data-goto-scenario');
+      renderDesktop();
+    });
+  });
+
+  document.getElementById('wb-col2-plus').addEventListener('click', function () {
+    state.scenario = 'chat';
+    state.toolApproved = false;
+    renderDesktop();
+  });
+
+  function toggleFocus() {
+    state.focusMode = !state.focusMode;
+    document.getElementById('wb-shell').classList.toggle('focus-mode', state.focusMode);
+    syncDesktopScale();
+  }
+  document.getElementById('wb-focus-toggle').addEventListener('click', toggleFocus);
+  document.getElementById('wb-collapse-rail').addEventListener('click', toggleFocus);
+
+  document.getElementById('wb-side-toggle').addEventListener('click', function () {
+    state.sideOpen = !state.sideOpen;
+    renderDesktop();
+  });
+  document.getElementById('wb-quote-to-main').addEventListener('click', function () {
+    state.quotedToMain = true;
+    state.sideOpen = false;
+    renderDesktop();
+  });
+
+  var cmdk = document.getElementById('wb-cmdk-overlay');
+  document.getElementById('wb-open-cmdk').addEventListener('click', function () { cmdk.hidden = false; });
+  document.getElementById('wb-close-cmdk').addEventListener('click', function () { cmdk.hidden = true; });
+  cmdk.addEventListener('click', function (e) { if (e.target === cmdk) cmdk.hidden = true; });
+  document.querySelectorAll('[data-cmdk-go]').forEach(function (item) {
+    item.addEventListener('click', function () {
+      state.scenario = item.getAttribute('data-cmdk-go');
+      cmdk.hidden = true;
+      renderDesktop();
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && state.viewport === 'desktop') {
+      e.preventDefault();
+      cmdk.hidden = !cmdk.hidden;
+    } else if (e.key === 'Escape') {
+      if (!cmdk.hidden) cmdk.hidden = true;
+      else if (state.sideOpen) { state.sideOpen = false; renderDesktop(); }
+    }
+  });
 
   document.querySelectorAll('.vp-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
+      userPickedViewport = true;
       setViewport(btn.getAttribute('data-vp'));
     });
   });
 
-  // Mobile dual-column drawer & view switcher
-  var phoneDrawer = document.getElementById('phone-dual-drawer');
-  document.getElementById('phone-drawer-toggle').addEventListener('click', function () {
-    phoneDrawer.hidden = !phoneDrawer.hidden;
+  window.addEventListener('resize', function () {
+    if (!userPickedViewport) {
+      var pref = window.innerWidth < MOBILE_AUTO_BP ? 'mobile' : 'desktop';
+      if (pref !== state.viewport) { setViewport(pref); return; }
+    }
+    syncDesktopScale();
   });
-  document.getElementById('phone-drawer-close').addEventListener('click', function () {
-    phoneDrawer.hidden = true;
-  });
-  phoneDrawer.addEventListener('click', function (e) {
-    if (e.target === phoneDrawer) phoneDrawer.hidden = true;
-  });
-  document.querySelectorAll('.phone-view-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      state.phoneView = btn.getAttribute('data-phone-view');
-      phoneDrawer.hidden = true;
-      renderMobileStage();
+
+  if (typeof ResizeObserver === 'function' && desktopViewportEl && desktopStageEl) {
+    var scaleRaf = 0;
+    var ro = new ResizeObserver(function () {
+      if (state.viewport !== 'desktop') return;
+      if (scaleRaf) cancelAnimationFrame(scaleRaf);
+      scaleRaf = requestAnimationFrame(function () {
+        scaleRaf = 0;
+        syncDesktopScale();
+      });
+    });
+    ro.observe(desktopViewportEl);
+    ro.observe(desktopStageEl);
+  }
+
+  var drawer = document.getElementById('phone-dual-drawer');
+  document.getElementById('phone-drawer-toggle').addEventListener('click', function () { drawer.hidden = !drawer.hidden; });
+  document.getElementById('phone-drawer-close').addEventListener('click', function () { drawer.hidden = true; });
+  drawer.addEventListener('click', function (e) { if (e.target === drawer) drawer.hidden = true; });
+  document.querySelectorAll('.phone-view-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.phoneView = b.getAttribute('data-phone-view');
+      drawer.hidden = true;
+      renderMobile();
     });
   });
 
-  // Quick start tabs & copy
-  document.querySelectorAll('.qs-tab-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      state.activeQs = btn.getAttribute('data-qs');
-      renderQuickStart();
+  document.querySelectorAll('.qs-tab-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.activeQs = b.getAttribute('data-qs');
+      renderQs();
     });
   });
-
   document.getElementById('qs-copy-btn').addEventListener('click', function () {
-    copyToClipboard(QS_SNIPPETS[state.activeQs] || QS_SNIPPETS.launch);
+    copyText(QS_SNIPPETS[state.activeQs] || QS_SNIPPETS.launch);
   });
 
-  /* ==========================================================================
-     9. Initial Boot
-     ========================================================================== */
+  /* Boot */
+  setViewport(window.innerWidth < MOBILE_AUTO_BP ? 'mobile' : 'desktop');
   applyLanguage(state.lang);
-  renderQuickStart();
+  renderQs();
 })();

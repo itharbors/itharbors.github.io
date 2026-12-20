@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Harbors — 本地优先的多机、多 Agent 协作与持久终端工作台</title>
-  <meta name="description" content="在同一套沉稳的三栏工作台中统一调度隔离 Git Worktree、持久无头终端与原厂 Claude Code、Codex、Antigravity、ACP Agent。零提示词注入，多机加密互联，桌面与手机 100% 业务功能对等。" />
+  <title>Harbors — 在多台电脑和手机上，并行跑原厂 Coding Agent</title>
+  <meta name="description" content="本地优先的多机、多 Agent 工作台与持久终端。直通原厂 Claude Code、Codex、Antigravity 与 ACP，不套壳、不注入提示词，合盖不断连，手机全功能接力。" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Harbors — Multi-Host, Multi-Agent Workbench & Persistent Terminal" />
-  <meta property="og:description" content="Run native Claude Code, Codex, Antigravity, and persistent terminals across isolated Git worktrees and paired machines with 100% mobile parity." />
+  <meta property="og:title" content="Harbors — Run Native Coding Agents Across Every Machine" />
+  <meta property="og:description" content="Run official Claude Code, Codex, Antigravity, and persistent terminals across isolated Git worktrees, paired computers, and your phone." />
   <meta property="og:url" content="https://itharbors.github.io/" />
   <meta property="og:image" content="https://itharbors.github.io/og-card.svg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#111215" id="meta-theme-color" />
+  <meta name="theme-color" content="#19191c" id="meta-theme-color" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
   <script>
@@ -21,7 +21,7 @@
         var theme = savedTheme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
         document.documentElement.setAttribute('data-theme', theme);
         var meta = document.getElementById('meta-theme-color');
-        if (meta) meta.setAttribute('content', theme === 'light' ? '#f5f6f9' : '#111215');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#eceef2' : '#19191c');
 
         var savedLang = localStorage.getItem('harbors-site-lang');
         var lang = savedLang || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
@@ -33,15 +33,14 @@
 </head>
 <body>
   <div class="ambient-canopy" aria-hidden="true"></div>
-  <div class="arch-rails" aria-hidden="true"></div>
 
-  <!-- Sticky Commercial Navigation -->
+  <!-- Minimal Sticky Header -->
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-group">
         <a href="#top" class="brand-link" aria-label="Harbors Home">
           <span class="brand-emblem" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="19" height="19" fill="none">
+            <svg viewBox="0 0 32 32" width="18" height="18" fill="none">
               <circle cx="16" cy="7.8" r="2.5" fill="var(--accent-fg)" />
               <path d="M16 10.6V24.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
               <path d="M11 14.5H21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
@@ -54,16 +53,14 @@
       </div>
 
       <nav class="primary-nav" aria-label="Primary Navigation">
-        <a href="#workbench" data-i18n="nav_workbench">交互预览</a>
-        <a href="#workflow" data-i18n="nav_workflow">极简上手</a>
-        <a href="#capabilities" data-i18n="nav_capabilities">核心能力</a>
-        <a href="#comparison" data-i18n="nav_comparison">方案对比</a>
-        <a href="#ecosystem" data-i18n="nav_ecosystem">生态矩阵</a>
+        <a href="#workbench" data-i18n="nav_preview">预览</a>
+        <a href="#features" data-i18n="nav_features">核心卖点</a>
+        <a href="#quickstart" data-i18n="nav_start">快速开始</a>
       </nav>
 
       <div class="header-actions">
         <button id="lang-toggle" class="ctrl-btn mono" type="button" aria-label="Switch Language">EN</button>
-        <button id="theme-toggle" class="ctrl-btn" type="button" aria-label="Switch Theme">
+        <button id="theme-toggle" class="ctrl-btn" type="button" aria-label="Switch Theme" title="切换主题">
           <svg class="theme-icon-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41 1.41M19.07 4.93l1.41 1.41"></path>
@@ -78,809 +75,437 @@
           </svg>
           <span>GitHub</span>
         </a>
-        <a class="header-cta" href="#quickstart" data-i18n="nav_cta">30 秒部署</a>
+        <a class="header-cta" href="#quickstart" data-i18n="nav_cta">本地部署</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
+    <!-- Screen 1: Crisp Hero -->
     <section class="hero-section container">
       <div class="hero-eyebrow">
         <span class="status-dot-live" aria-hidden="true"></span>
-        <span data-i18n="hero_badge_1">本地优先 · 零提示词污染</span>
-        <span class="eyebrow-sep">·</span>
-        <span data-i18n="hero_badge_2">多机与手机 100% 业务对等</span>
+        <span data-i18n="hero_badge">开源 · 本地优先 · 零提示词注入</span>
       </div>
 
       <h1 class="hero-title">
-        <span data-i18n="hero_h1_main">掌控每一台开发机上的 Coding Agent</span>
-        <span class="hero-title-sub" data-i18n="hero_h1_sub">安静、持久、如原厂般纯粹。</span>
+        <span data-i18n="hero_h1_main">在多台电脑和手机上，并行跑原厂 Coding Agent</span>
+        <span class="hero-title-sub" data-i18n="hero_h1_sub">合盖不断连。</span>
       </h1>
 
       <p class="hero-lead" data-i18n="hero_lead">
-        告别散乱的十几个终端窗口与臃肿的包装器。在同一套沉稳的三栏工作台中，直接运行原厂 Claude Code、Codex、Antigravity 与无头持久终端——关掉页面不断连，拿起手机也能全功能接力。
+        把 Claude Code、Codex、Antigravity 和持久终端收进一个安静的工作台。不套壳、不改行为，离开工位也能用手机接力。
       </p>
 
       <div class="hero-cta-row">
         <a class="btn btn-primary" href="#quickstart">
-          <span data-i18n="hero_cta_primary">立即免费部署</span>
+          <span data-i18n="hero_cta_primary">一分钟本地部署</span>
           <span aria-hidden="true">→</span>
         </a>
         <a class="btn btn-secondary" href="https://github.com/itharbors/harbors" target="_blank" rel="noreferrer">
-          <span data-i18n="hero_cta_secondary">浏览 GitHub 源码</span>
+          <span data-i18n="hero_cta_secondary">GitHub 源码</span>
           <span aria-hidden="true">↗</span>
         </a>
       </div>
 
-      <div class="hero-cmd-bar" role="region" aria-label="Quick Clone Command">
+      <div class="hero-cmd-bar" role="region" aria-label="Quick Start Command">
         <span class="hero-cmd-prompt">$</span>
         <code id="hero-cmd-text">git clone https://github.com/itharbors/harbors.git &amp;&amp; cd harbors &amp;&amp; pnpm install &amp;&amp; pnpm build &amp;&amp; pnpm start</code>
         <button id="hero-copy-btn" class="copy-chip" type="button" data-i18n="btn_copy">复制</button>
       </div>
-
-      <div class="compat-strip" aria-label="Supported Agent Engines">
-        <span class="compat-label" data-i18n="compat_label">原生直通引擎</span>
-        <span class="compat-item"><span class="compat-dot"></span>Claude Code</span>
-        <span class="compat-item"><span class="compat-dot"></span>OpenAI Codex</span>
-        <span class="compat-item"><span class="compat-dot"></span>Antigravity</span>
-        <span class="compat-item"><span class="compat-dot"></span>ACP Protocol</span>
-        <span class="compat-item"><span class="compat-dot"></span>Headless POSIX PTY</span>
-        <span class="compat-item"><span class="compat-dot"></span>Git Worktrees</span>
-      </div>
     </section>
 
-    <!-- Interactive Flagship Workbench Stage -->
-    <section id="workbench" class="stage-section container" aria-label="Interactive Harbors Workbench Preview">
+    <!-- Screen 2: High-Fidelity Interactive Harbors Workbench Preview -->
+    <section id="workbench" class="stage-section container" aria-label="Interactive Harbors Workbench">
       <div class="stage-toolbar">
         <div class="scenario-tabs" role="tablist" aria-label="Workbench Scenarios">
-          <button class="scenario-tab active" type="button" role="tab" aria-selected="true" data-scenario="chat">
-            <span class="tab-num">01</span>
-            <span data-i18n="tab_chat">原生项目对话</span>
-          </button>
-          <button class="scenario-tab" type="button" role="tab" aria-selected="false" data-scenario="terminal">
-            <span class="tab-num">02</span>
-            <span data-i18n="tab_term">持久无头终端</span>
-          </button>
-          <button class="scenario-tab" type="button" role="tab" aria-selected="false" data-scenario="bot">
-            <span class="tab-num">03</span>
-            <span data-i18n="tab_bot">常驻 Bot 与自动委派</span>
-          </button>
-          <button class="scenario-tab" type="button" role="tab" aria-selected="false" data-scenario="tasks">
-            <span class="tab-num">04</span>
-            <span data-i18n="tab_tasks">可插拔任务中心</span>
-          </button>
+          <button class="scenario-tab active" type="button" role="tab" aria-selected="true" data-scenario="chat" data-i18n="tab_chat">项目对话</button>
+          <button class="scenario-tab" type="button" role="tab" aria-selected="false" data-scenario="terminal" data-i18n="tab_term">持久终端</button>
+          <button class="scenario-tab" type="button" role="tab" aria-selected="false" data-scenario="bot" data-i18n="tab_bot">Bot 与委派</button>
+          <button class="scenario-tab" type="button" role="tab" aria-selected="false" data-scenario="tasks" data-i18n="tab_tasks">任务中心</button>
         </div>
 
-        <div class="viewport-switch" role="group" aria-label="Device Form Factor">
+        <div class="viewport-switch" role="group" aria-label="Device View">
           <button class="vp-btn active" type="button" data-vp="desktop">
-            <span aria-hidden="true">◧</span>
-            <span data-i18n="vp_desktop">桌面三栏工作台</span>
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="1.5" y="2.5" width="13" height="11" rx="2"></rect>
+              <line x1="5" y1="2.5" x2="5" y2="13.5"></line>
+              <line x1="8.5" y1="2.5" x2="8.5" y2="13.5"></line>
+            </svg>
+            <span data-i18n="vp_desktop">桌面端</span>
           </button>
           <button class="vp-btn" type="button" data-vp="mobile">
-            <span aria-hidden="true">📱</span>
-            <span data-i18n="vp_mobile">手机端 100% 同构</span>
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="4" y="1.5" width="8" height="13" rx="2"></rect>
+              <line x1="7" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span data-i18n="vp_mobile">手机端</span>
           </button>
         </div>
       </div>
 
-      <!-- Desktop Interactive Workbench -->
-      <div id="wb-desktop-stage" class="wb-window">
-        <div class="wb-browser-chrome">
-          <div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="wb-url-pill">
-            <span class="wb-lock">●</span>
-            <span id="wb-chrome-url">http://127.0.0.1:4310/#project/harbors</span>
-          </div>
-          <div class="wb-daemon-pill">
-            <span data-i18n="wb_daemon_status">harbor daemon · node:sqlite · @xterm/headless</span>
-          </div>
-        </div>
+      <!-- Authentic Harbors Desktop 3-Column App (scales proportionally on narrow screens) -->
+      <div id="wb-desktop-viewport" class="wb-desktop-viewport">
+        <div id="wb-desktop-stage" class="hb-app-frame">
+          <div id="wb-shell" class="hb-shell">
+            <!-- Col 1: Left Scope Rail (#232326 dark / #e4e6ec light) -->
+            <aside class="hb-col1" aria-label="Global Scope Rail">
+              <div class="hb-col1-inner">
+                <div class="hb-bar-44 hb-bar-brand">
+                  <span class="hb-brand">
+                    <svg viewBox="0 0 32 32" width="16" height="16" fill="none" aria-hidden="true">
+                      <circle cx="16" cy="7.8" r="2.5" fill="currentColor" />
+                      <path d="M16 10.6V24.2" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" />
+                      <path d="M11 14.5H21" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" />
+                      <path d="M7.8 18.2C7.8 22.1 11.4 24.5 16 24.5C20.6 24.5 24.2 22.1 24.2 18.2" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" />
+                    </svg>
+                    <span>Harbors</span>
+                  </span>
+                  <button id="wb-collapse-rail" class="hb-icon-btn" type="button" title="Toggle Sidebar" aria-label="Toggle Sidebar">
+                    <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="2.75" width="14" height="12.5" rx="2.2"></rect>
+                      <line x1="6.5" y1="2.75" x2="6.5" y2="15.25"></line>
+                    </svg>
+                  </button>
+                </div>
 
-        <div id="wb-shell" class="wb-shell">
-          <!-- Column 1: Global Scope Rail -->
-          <aside class="wb-col1" aria-label="Global Scope Navigation">
-            <div class="wb-col1-inner">
-              <div class="wb-app-brand">
-                <span class="wb-brand-left">
-                  <svg viewBox="0 0 32 32" width="16" height="16" fill="none" aria-hidden="true">
-                    <circle cx="16" cy="8" r="2.5" fill="var(--accent-fg)" />
-                    <path d="M16 10.8V24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
-                    <path d="M11 14.5H21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
-                    <path d="M8 18.2C8 22 11.4 24.4 16 24.4C20.6 24.4 24 22 24 18.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
-                  </svg>
-                  <span>Harbors</span>
-                </span>
-              </div>
+                <div class="hb-rail-body">
+                  <button id="wb-open-cmdk" class="hb-nav-row" type="button">
+                    <span class="hb-nav-left">
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                        <circle cx="7" cy="7" r="4.5"></circle>
+                        <line x1="10.4" y1="10.4" x2="13.5" y2="13.5"></line>
+                      </svg>
+                      <span data-i18n="wb_search">搜索工作台</span>
+                    </span>
+                    <span class="hb-kbd-hint">⌘ K</span>
+                  </button>
 
-              <button id="wb-open-cmdk" class="wb-search-btn" type="button">
-                <span data-i18n="wb_search_placeholder">搜索工作台…</span>
-                <span class="wb-kbd">⌘K</span>
-              </button>
+                  <button class="hb-nav-row" type="button" data-goto-scenario="tasks">
+                    <span class="hb-nav-left">
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2.5 4.2l1.2 1.2 2.3-2.3M8 4.5h5.5M2.5 8.5l1.2 1.2 2.3-2.3M8 8.8h5.5M2.5 12.6h11"></path>
+                      </svg>
+                      <span data-i18n="wb_tasks">任务中心</span>
+                    </span>
+                    <span class="hb-count-badge">2</span>
+                  </button>
 
-              <button class="wb-scope-row" type="button" data-goto-scenario="tasks">
-                <span class="wb-scope-icon">✓</span>
-                <span data-i18n="wb_nav_tasks">任务中心</span>
-                <span class="wb-count-pill">2</span>
-              </button>
-
-              <div class="wb-sec-title">
-                <span>BOTS</span>
-                <span>+</span>
-              </div>
-              <button class="wb-scope-row" type="button" data-goto-scenario="bot">
-                <span class="wb-scope-icon">狐</span>
-                <span data-i18n="wb_bot_arch">架构搭档</span>
-                <span class="wb-host-tag">mac</span>
-              </button>
-              <button class="wb-scope-row" type="button" data-goto-scenario="bot">
-                <span class="wb-scope-icon">巡</span>
-                <span data-i18n="wb_bot_rel">发布巡检</span>
-                <span class="wb-host-tag">linux</span>
-              </button>
-
-              <div class="wb-sec-title">
-                <span data-i18n="wb_sec_projects">项目</span>
-                <span>+</span>
-              </div>
-              <button class="wb-scope-row active" type="button" data-goto-scenario="chat">
-                <span class="wb-scope-icon">⚓</span>
-                <span>harbors</span>
-                <span class="wb-host-tag">mac</span>
-              </button>
-              <button class="wb-scope-row" type="button" data-goto-scenario="terminal">
-                <span class="wb-scope-icon">⎇</span>
-                <span>feat/fenced-pty</span>
-              </button>
-              <button class="wb-scope-row" type="button" data-goto-scenario="chat">
-                <span class="wb-scope-icon">⌘</span>
-                <span>api-gateway</span>
-                <span class="wb-host-tag">linux</span>
-              </button>
-
-              <div class="wb-col1-footer">
-                <span data-i18n="wb_hosts_online">● 2 台主机在线</span>
-                <span class="wb-quota-chip" title="Subscription Quota">84%</span>
-              </div>
-            </div>
-          </aside>
-
-          <!-- Column 2: Unified 44px Header & Context List -->
-          <aside class="wb-col2" aria-label="Context List">
-            <div class="wb-col2-inner">
-              <div class="wb-bar-44">
-                <span id="wb-col2-heading" class="wb-col2-title">harbors</span>
-                <button id="wb-col2-plus" class="wb-icon-btn" type="button" title="New Session">+</button>
-              </div>
-              <div id="wb-col2-list" class="wb-col2-body">
-                <!-- Populated dynamically by app.js -->
-              </div>
-            </div>
-          </aside>
-
-          <!-- Column 3: Unified 44px Header & Focused Single-Session Canvas -->
-          <div class="wb-col3">
-            <div class="wb-bar-44">
-              <div class="wb-top-left">
-                <button id="wb-focus-toggle" class="wb-icon-btn" type="button" title="Toggle Focus Mode">◧</button>
-                <span class="wb-v-sep" aria-hidden="true"></span>
-                <span id="wb-main-title" class="wb-session-title">校验 7 层架构门禁与 PTY 围栏</span>
-                <span id="wb-main-badge" class="wb-branch-pill">main</span>
-              </div>
-              <div class="wb-top-right">
-                <button id="wb-side-toggle" class="wb-side-pill" type="button" data-i18n="wb_side_btn">旁路问答 /btw</button>
-              </div>
-            </div>
-
-            <div id="wb-canvas-wrap" class="wb-canvas-wrap">
-              <div id="wb-primary-pane" class="wb-primary-pane">
-                <!-- Populated dynamically by app.js -->
-              </div>
-
-              <!-- Solid Opaque /btw Read-Only Side Q&A Panel -->
-              <aside id="wb-side-pane" class="wb-side-pane" aria-label="Side Read-Only Q&A">
-                <div class="wb-side-inner">
-                  <div>
-                    <div class="wb-side-head">
-                      <span data-i18n="side_title">旁路只读问答 (/btw)</span>
-                      <span class="wb-plan-lock" data-i18n="side_plan_lock">Plan 只读</span>
-                    </div>
-                    <div class="wb-side-body">
-                      <div class="wb-quote-snippet">fg_pgid === expectedPgid</div>
-                      <p style="margin:0" data-i18n="side_answer">
-                        该围栏在服务端写入 PTY 前校验当前前台进程组 ID，确保自动化指令绝不会在用户打开 vim 或 less 时误注入屏幕。主对话无需中断。
-                      </p>
-                      <button id="wb-quote-to-main" class="wb-quote-back-btn" type="button" data-i18n="side_quote_back">❝ 引用结论回主对话</button>
-                    </div>
+                  <div class="hb-rail-sec">
+                    <span class="hb-rail-sec-label">BOTS <span class="hb-sec-num">1</span></span>
+                    <span class="hb-rail-plus" aria-hidden="true">+</span>
                   </div>
-                  <div style="font-size:11px;color:var(--text-muted);border-top:1px solid var(--border-subtle);padding-top:8px;" data-i18n="side_footer">
-                    100% 实色不透明对照 · 零主对话上下文污染
+
+                  <button class="hb-scope-card" type="button" data-goto-scenario="bot">
+                    <span class="hb-scope-avatar bot" aria-hidden="true">
+                      <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="9" r="3"></circle>
+                        <path d="M9 2v2M9 14v2M2 9h2M14 9h2"></path>
+                      </svg>
+                    </span>
+                    <span class="hb-scope-text">
+                      <span class="hb-scope-name" data-i18n="wb_bot_name">研发 RD</span>
+                      <span class="hb-scope-sub" data-i18n="wb_bot_sub">8 会话 · 5 Worker</span>
+                    </span>
+                    <span class="hb-dots" aria-hidden="true">···</span>
+                  </button>
+
+                  <div class="hb-rail-sec">
+                    <span class="hb-rail-sec-label"><span data-i18n="wb_projects">项目</span> <span class="hb-sec-num">1</span></span>
+                    <span class="hb-rail-plus" aria-hidden="true">+</span>
+                  </div>
+
+                  <button class="hb-scope-card active" type="button" data-goto-scenario="chat">
+                    <span class="hb-scope-avatar proj" aria-hidden="true">
+                      <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 13l6-9 6 9H3z"></path>
+                        <path d="M6.5 13v-2.5h5V13"></path>
+                      </svg>
+                    </span>
+                    <span class="hb-scope-text">
+                      <span class="hb-scope-name">harbors</span>
+                      <span class="hb-scope-sub" data-i18n="wb_proj_sub">main · mac</span>
+                    </span>
+                    <span class="hb-dots" aria-hidden="true">···</span>
+                  </button>
+                </div>
+
+                <!-- Real Harbors compact bottom icon footer -->
+                <div class="hb-rail-footer">
+                  <button class="hb-foot-btn" type="button" title="Settings" aria-label="Settings">
+                    <svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="9" cy="9" r="2.3"></circle>
+                      <path d="M9 2.3v1.4M9 14.3v1.4M2.3 9h1.4M14.3 9h1.4M4.3 4.3l1 1M12.7 12.7l1 1M13.7 4.3l-1 1M5.3 12.7l-1 1"></path>
+                    </svg>
+                  </button>
+                  <button class="hb-foot-btn" type="button" title="Subscription Quota" aria-label="Subscription Quota">
+                    <svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                      <path d="M3.5 12.5a6.5 6.5 0 1 1 11 0"></path>
+                      <path d="M9 9.5l3-3"></path>
+                    </svg>
+                  </button>
+                  <button class="hb-foot-btn has-dot" type="button" title="Devices" aria-label="Devices">
+                    <svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="3.5" width="9.5" height="7" rx="1.4"></rect>
+                      <line x1="4.5" y1="13" x2="9" y2="13"></line>
+                      <rect x="11.5" y="7" width="4.5" height="7.5" rx="1"></rect>
+                    </svg>
+                    <span class="hb-mini-dot"></span>
+                  </button>
+                  <button class="hb-foot-status has-dot" type="button" title="Online Hosts">
+                    <svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2.5" y="3" width="13" height="4.8" rx="1.2"></rect>
+                      <rect x="2.5" y="10.2" width="13" height="4.8" rx="1.2"></rect>
+                    </svg>
+                    <span class="hb-mini-dot"></span>
+                    <span data-i18n="wb_hosts_online">2 台在线</span>
+                  </button>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Col 2: Context Session List (#232326 dark / #e4e6ec light) -->
+            <aside class="hb-col2" aria-label="Context List">
+              <div class="hb-col2-inner">
+                <div class="hb-bar-44">
+                  <span id="wb-col2-heading" class="hb-col2-title">harbors</span>
+                  <div class="hb-bar-actions">
+                    <button id="wb-col2-plus" class="hb-icon-btn" type="button" title="New Session" aria-label="New Session">+</button>
+                    <button class="hb-icon-btn" type="button" title="Session List" aria-label="Session List">
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                        <line x1="5.5" y1="4" x2="13" y2="4"></line>
+                        <line x1="5.5" y1="8" x2="13" y2="8"></line>
+                        <line x1="5.5" y1="12" x2="13" y2="12"></line>
+                        <circle cx="3" cy="4" r="0.8" fill="currentColor"></circle>
+                        <circle cx="3" cy="8" r="0.8" fill="currentColor"></circle>
+                        <circle cx="3" cy="12" r="0.8" fill="currentColor"></circle>
+                      </svg>
+                    </button>
                   </div>
                 </div>
-              </aside>
+                <div id="wb-col2-list" class="hb-col2-body"></div>
+              </div>
+            </aside>
+
+            <!-- Col 3: Main Single-Session Canvas (#202023 dark / #ffffff light) -->
+            <div class="hb-col3">
+              <div class="hb-bar-44 hb-col3-bar">
+                <div class="hb-top-left">
+                  <button id="wb-focus-toggle" class="hb-icon-btn" type="button" title="Focus Mode" aria-label="Focus Mode">
+                    <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="2.75" width="14" height="12.5" rx="2.2"></rect>
+                      <line x1="6.5" y1="2.75" x2="6.5" y2="15.25"></line>
+                    </svg>
+                  </button>
+                  <span id="wb-main-title" class="hb-session-title">检查连接时效性</span>
+                  <span id="wb-main-scope" class="hb-session-scope">harbors</span>
+                </div>
+                <div class="hb-top-right">
+                  <button id="wb-side-toggle" class="hb-ghost-pill" type="button" data-i18n="wb_side_btn">/btw</button>
+                  <button class="hb-icon-btn" type="button" aria-label="More options">···</button>
+                </div>
+              </div>
+
+              <div id="wb-canvas-wrap" class="hb-canvas-wrap">
+                <div id="wb-primary-pane" class="hb-primary-pane"></div>
+
+                <!-- Solid /btw Side Q&A Panel -->
+                <aside id="wb-side-pane" class="hb-side-pane" aria-label="Side Read-Only Q&A">
+                  <div class="hb-side-inner">
+                    <div>
+                      <div class="hb-side-head">
+                        <span data-i18n="side_title">旁路问答 (/btw)</span>
+                        <span class="hb-side-tag" data-i18n="side_lock">只读</span>
+                      </div>
+                      <div class="hb-side-body">
+                        <code class="hb-file-chip">fenced-write.ts</code>
+                        <p data-i18n="side_answer">
+                          写入终端前先校验前台进程组 ID，避免你正在编辑 vim 或看日志时被误打入命令。不影响主对话上下文。
+                        </p>
+                        <button id="wb-quote-to-main" class="hb-quote-btn" type="button" data-i18n="side_quote">❝ 引用回主对话</button>
+                      </div>
+                    </div>
+                    <div class="hb-side-foot" data-i18n="side_foot">独立只读，随时关闭</div>
+                  </div>
+                </aside>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- ⌘K Global Search Modal inside Workbench -->
-        <div id="wb-cmdk-overlay" class="wb-cmdk-overlay" hidden>
-          <div class="wb-cmdk-modal" role="dialog" aria-label="Global Search">
-            <div class="wb-cmdk-input-row">
-              <span data-i18n="cmdk_title">🔍 搜索主机、项目、Bot、历史会话与已折叠委派…</span>
-              <button id="wb-close-cmdk" class="wb-kbd" type="button" style="cursor:pointer">Esc</button>
-            </div>
-            <div class="wb-cmdk-list">
-              <button class="wb-cmdk-item" type="button" data-cmdk-go="chat">
-                <span>⚓ harbors · <strong data-i18n="cmdk_item_1">校验 7 层架构门禁与 PTY 围栏</strong></span>
-                <span class="mono" style="font-size:11px;color:var(--text-muted)">mac-studio</span>
-              </button>
-              <button class="wb-cmdk-item" type="button" data-cmdk-go="terminal">
-                <span>&gt;_ feat/fenced-pty · <strong data-i18n="cmdk_item_2">持久无头终端 (zsh · 存活 18h)</strong></span>
-                <span class="mono" style="font-size:11px;color:var(--ok-fg)">PTY active</span>
-              </button>
-              <button class="wb-cmdk-item" type="button" data-cmdk-go="bot">
-                <span>狐 架构搭档 Bot · <strong data-i18n="cmdk_item_3">跨仓协议对齐与 Worker 派发</strong></span>
-                <span class="mono" style="font-size:11px;color:var(--run-fg)">2 Workers</span>
-              </button>
-              <button class="wb-cmdk-item" type="button" data-cmdk-go="tasks">
-                <span>✓ <strong data-i18n="cmdk_item_4">任务中心 · 今天 (关联 2 个活跃会话)</strong></span>
-                <span class="mono" style="font-size:11px;color:var(--warn-fg)">1 待授权</span>
-              </button>
+          <!-- ⌘K Global Search Modal -->
+          <div id="wb-cmdk-overlay" class="wb-cmdk-overlay" hidden>
+            <div class="wb-cmdk-modal" role="dialog" aria-label="Global Search">
+              <div class="wb-cmdk-input-row">
+                <span data-i18n="cmdk_title">搜索项目、Bot、会话与终端…</span>
+                <button id="wb-close-cmdk" class="hb-kbd-hint" type="button" style="cursor:pointer">Esc</button>
+              </div>
+              <div class="wb-cmdk-list">
+                <button class="wb-cmdk-item" type="button" data-cmdk-go="chat">
+                  <span>harbors · <strong data-i18n="cmdk_1">检查连接时效性</strong></span>
+                  <span class="mono hb-cmdk-meta">mac</span>
+                </button>
+                <button class="wb-cmdk-item" type="button" data-cmdk-go="terminal">
+                  <span>&gt;_ zsh · <strong data-i18n="cmdk_2">持久终端 (存活 18h)</strong></span>
+                  <span class="mono hb-cmdk-meta">active</span>
+                </button>
+                <button class="wb-cmdk-item" type="button" data-cmdk-go="bot">
+                  <span data-i18n="cmdk_3">研发 RD · 跨机测试回归</span>
+                  <span class="mono hb-cmdk-meta">Bot</span>
+                </button>
+                <button class="wb-cmdk-item" type="button" data-cmdk-go="tasks">
+                  <span data-i18n="cmdk_4">任务中心 · 今天</span>
+                  <span class="mono hb-cmdk-meta">2</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Mobile 390px Full-Parity Stage -->
+      <!-- Authentic Mobile View (auto-selected when innerWidth < 900) -->
       <div id="wb-mobile-stage" class="mobile-stage-grid" hidden>
         <div class="phone-bezel">
           <div class="phone-statusbar">
             <span>09:41</span>
-            <span>Harbors · E2EE Hub</span>
+            <span>Harbors</span>
             <span>5G · 100%</span>
           </div>
           <div class="phone-top-44">
             <button id="phone-drawer-toggle" class="phone-drawer-btn" type="button">☰ harbors</button>
             <div class="phone-mode-toggle">
-              <button class="phone-view-btn active" type="button" data-phone-view="chat" data-i18n="phone_tab_chat">原生对话</button>
-              <button class="phone-view-btn" type="button" data-phone-view="term" data-i18n="phone_tab_term">持久终端</button>
+              <button class="phone-view-btn active" type="button" data-phone-view="chat" data-i18n="phone_chat">对话</button>
+              <button class="phone-view-btn" type="button" data-phone-view="term" data-i18n="phone_term">终端</button>
             </div>
           </div>
-
           <div class="phone-body">
-            <!-- Dual-column solid drawer -->
             <div id="phone-dual-drawer" class="phone-dual-drawer" hidden>
               <div class="phone-drawer-sheet">
                 <div class="phone-rail-54">
-                  <div class="phone-rail-icon" title="Task Center">✓</div>
-                  <div class="phone-rail-icon" title="Arch Bot">狐</div>
-                  <div class="phone-rail-icon active" title="harbors">⚓</div>
-                  <div class="phone-rail-icon" title="api-gateway">⌘</div>
+                  <span class="phone-rail-icon" title="Task Center">✓</span>
+                  <span class="phone-rail-icon" title="Bot">◎</span>
+                  <span class="phone-rail-icon active" title="harbors">△</span>
                 </div>
-                <div style="padding:10px;display:flex;flex-direction:column;gap:6px;">
-                  <div style="font-size:12px;font-weight:700;padding-bottom:6px;border-bottom:1px solid var(--border-subtle);display:flex;justify-content:space-between;">
-                    <span>harbors (mac)</span>
-                    <button id="phone-drawer-close" type="button" style="border:0;background:transparent;color:var(--text-muted);cursor:pointer;">✕</button>
+                <div class="phone-drawer-list">
+                  <div class="phone-drawer-head">
+                    <span>harbors</span>
+                    <button id="phone-drawer-close" type="button" aria-label="Close">✕</button>
                   </div>
-                  <div class="wb-list-item active"><span class="s-dot warn"></span><span data-i18n="m_sess_1">校验 7 层架构门禁</span></div>
-                  <div class="wb-list-item"><span class="s-dot ok"></span><span data-i18n="m_sess_2">&gt;_ zsh · 无头终端</span></div>
-                  <div class="wb-fold-row"><span data-i18n="m_sess_fold">▸ 更早 (4 条 24h 自动收拢)</span></div>
+                  <div class="hb-sess-item active"><span class="s-dot ok"></span><span data-i18n="m_s1">检查连接时效性</span></div>
+                  <div class="hb-sess-item"><span class="s-dot run"></span><span data-i18n="m_s2">&gt;_ zsh · 持久终端</span></div>
                 </div>
               </div>
             </div>
-
-            <div id="phone-content-area" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
-              <!-- Populated by app.js -->
-            </div>
+            <div id="phone-content-area" class="phone-content-area"></div>
           </div>
         </div>
 
         <div class="mobile-notes">
-          <span class="section-eyebrow" data-i18n="m_eyebrow">100% DESKTOP-TO-MOBILE PARITY</span>
-          <h3 data-i18n="m_title">离开工位，手机不是“只读显示器”，而是完整主力台。</h3>
-          <p data-i18n="m_desc">
-            大多数研发工具的移动端只能看通知。Harbors 从第一天就按桌面与手机 100% 业务同构设计——在路上同样可以新建 Worktree、编辑 Bot 长期记忆、当场切换 Turbo 权限或接管终端按键。
-          </p>
-          <div class="mobile-points">
-            <div class="mobile-point-card">
-              <strong data-i18n="mp1_t">「左 54px 窄轨 + 右二级列表」双列实色抽屉</strong>
-              <span data-i18n="mp1_d">点左上角 [☰ harbors] 一次呼出全部范围与会话列表，1 次点击跨项目、Bot 与任务中心切换，告别层层返回。</span>
-            </div>
-            <div class="mobile-point-card">
-              <strong data-i18n="mp2_t">防滚屏误触保护 + 终端快捷辅助按键条</strong>
-              <span data-i18n="mp2_d">打开终端默认放心上下滑动看日志；点击「接管输入」即刻浮出 Esc、Tab、Ctrl+C 与方向键，在手机上从容操控交互式命令行。</span>
-            </div>
-            <div class="mobile-point-card">
-              <strong data-i18n="mp3_t">#pair 零知识配对 + 6 位验证码，免装任何根证书</strong>
-              <span data-i18n="mp3_d">局域网与异地 5G 共用同一套端到端加密（E2EE）连接机制，核对两端 6 位数字即可绑定，支持毫秒级吊销授权。</span>
-            </div>
-          </div>
+          <h3 data-i18n="m_title">离开工位，手机也能完整干活</h3>
+          <p data-i18n="m_desc">不只是看通知。手机浏览器里照样切换权限、批准工具、敲终端、管项目。</p>
+          <ul class="mobile-bullets">
+            <li data-i18n="m_b1">点左上角 <strong>☰ harbors</strong> 一次呼出全部项目与会话</li>
+            <li data-i18n="m_b2">终端自带 <strong>Esc / Tab / Ctrl+C / 方向键</strong> 辅助键条</li>
+            <li data-i18n="m_b3">6 位验证码配对，无需安装根证书</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 4 Architectural Metrics Strip -->
-    <section aria-label="Key Architectural Guarantees">
-      <div class="container">
-        <div class="metrics-strip">
-          <div class="metric-cell">
-            <div class="metric-val tabular">0%</div>
-            <div class="metric-title" data-i18n="m1_title">项目会话提示词注入</div>
-            <div class="metric-desc" data-i18n="m1_desc">100% 尊重代码仓 CLAUDE.md / AGENTS.md 与原厂 CLI 行为，绝不暗中拼接系统提示词。</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val tabular">0ms</div>
-            <div class="metric-title" data-i18n="m2_title">对话与终端无损秒切</div>
-            <div class="metric-desc" data-i18n="m2_desc">服务端持有 @xterm/headless 屏幕快照与 SQLite 事件流，无需左右分屏挤占视野。</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val tabular">100%</div>
-            <div class="metric-title" data-i18n="m3_title">桌面与手机业务对等</div>
-            <div class="metric-desc" data-i18n="m3_desc">切模型、批原生工具权限、改 Bot 记忆、敲持久终端，已授权手机端零能力阉割。</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val tabular">7-Layer</div>
-            <div class="metric-title" data-i18n="m4_title">单向 DAG 工程门禁</div>
-            <div class="metric-desc" data-i18n="m4_desc">tsc -b 与 dependency-cruiser 静态强制隔离，任务看板可一键无痕停用。</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3-Step Simplicity Section (#workflow) -->
-    <section id="workflow" class="page-section">
+    <!-- Screen 3: Why Harbors (4 real-world before/after rows + subtle Bot note) -->
+    <section id="features" class="page-section">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow" data-i18n="wf_eyebrow">SIMPLE BY SUBTRACTION</span>
-          <h2 class="section-title" data-i18n="wf_title">简单到零学习成本：你只管开「对话」或「终端」。</h2>
-          <p class="section-desc" data-i18n="wf_desc">
-            我们砍掉了多标签栏、半吊子内置 Diff 面板、手工启动 Worker 表单和繁琐的主机筛选条。列表自己会归拢，进程自己会休眠唤醒，30 秒即可进入专注研发心流。
-          </p>
-        </div>
-
-        <div class="steps-grid">
-          <article class="step-card">
-            <div>
-              <span class="step-num-badge">STEP 01</span>
-              <h3 data-i18n="s1_title">添加目录或隔离 Git Worktree</h3>
-              <p data-i18n="s1_desc">
-                直接接入任意本地代码仓，或一行命令切出独立分支的 Git Worktree。多个 Agent 并行改代码互不踩踏，内置四重防误删安全围栏保护主工作树。
-              </p>
-            </div>
-            <div class="step-snippet">harbor ws create feat/auth --repo ~/app</div>
-          </article>
-
-          <article class="step-card">
-            <div>
-              <span class="step-num-badge">STEP 02</span>
-              <h3 data-i18n="s2_title">免弹窗开聊，原厂手感原汁原味</h3>
-              <p data-i18n="s2_desc">
-                点「+」直达全宽纯净画布，首条消息懒启动，也可一键接续本机已有 CLI 历史。底栏随时切换五档原厂权限（Shift+Tab），完整支持 / 技能、$ 指令与 @ 文件补全。
-              </p>
-            </div>
-            <div class="step-snippet">Plan → Request Review → Accept Edits → Turbo</div>
-          </article>
-
-          <article class="step-card">
-            <div>
-              <span class="step-num-badge">STEP 03</span>
-              <h3 data-i18n="s3_title">合盖不断连，列表自动替你打扫</h3>
-              <p data-i18n="s3_desc">
-                无头守护进程在后台稳固托管所有对话与 PTY。已完结的 Worker 自动折叠为一行摘要，静置满 24 小时的空闲会话自动沉入「更早」，彻底告别手动归档。
-              </p>
-            </div>
-            <div class="step-snippet">harbor daemon status  # 3 sessions alive</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6 Core Commercial Capabilities Bento (#capabilities) -->
-    <section id="capabilities" class="page-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="cap_eyebrow">CORE CAPABILITIES</span>
-          <h2 class="section-title" data-i18n="cap_title">为重度 Agent 协作打磨的六大核心底座。</h2>
-          <p class="section-desc" data-i18n="cap_desc">
-            每一项功能都源自真实多机、多仓、多 Agent 并行研发的高频痛点——克制、可靠，绝不喧宾夺主。
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <!-- Card 1 -->
-          <article class="bento-card span-7">
-            <div>
-              <div class="bento-kicker" data-i18n="c1_kicker">NATIVE-FIRST RUNTIME</div>
-              <h3 data-i18n="c1_title">原厂 Agent 100% 直通与热插拔自定义适配器</h3>
-              <p data-i18n="c1_desc">
-                原生适配 Claude Code、Codex、Antigravity 与通用 ACP 协议，并支持文件夹包形式的自定义 Agent Adapter 热发现与双向版本门禁校验。无论是桌面、手机还是跨机端，在任何会话底栏均可当场自由切换原厂五档权限模式与推理强度，幽灵续写建议按 Tab 一键转入草稿。
-              </p>
-            </div>
-            <div class="mini-ui">
-              <div class="mini-pill-row">
-                <span class="mini-tag accent">Claude Code</span>
-                <span class="mini-tag accent">OpenAI Codex</span>
-                <span class="mini-tag accent">Antigravity</span>
-                <span class="mini-tag">ACP</span>
-                <span class="mini-tag ok">Custom Adapter Hot-Plug</span>
-                <span class="mini-tag warn">Shift+Tab → Turbo</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="bento-card span-5">
-            <div>
-              <div class="bento-kicker" data-i18n="c2_kicker">SELECTION QUOTE &amp; /BTW</div>
-              <h3 data-i18n="c2_title">划词精准引用与 /btw 实色旁路问答</h3>
-              <p data-i18n="c2_desc">
-                划选任意正文或代码块点击「❝ 引用」自动保留语言围栏叠加入框；或输入 /btw 秒开 100% 实色不透明的只读旁路面板——主对话运行中也能随时追问细节，结论一键引用回主线，需要改代码时一键升格为独立会话。
-              </p>
-            </div>
-            <div class="mini-ui">
-              <div class="mini-kv-list">
-                <div class="mini-kv"><span>❝ Selection Quote</span><span style="color:var(--accent-fg)">```ts fence preserved</span></div>
-                <div class="mini-kv"><span>/btw Side Q&amp;A</span><span style="color:var(--ok-fg)">Locked Plan · Zero Pollution</span></div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 3 -->
-          <article class="bento-card span-5">
-            <div>
-              <div class="bento-kicker" data-i18n="c3_kicker">HEADLESS DAEMON &amp; FENCED PTY</div>
-              <h3 data-i18n="c3_title">类 tmux 无头守护进程与进程组围栏终端</h3>
-              <p data-i18n="c3_desc">
-                内置 node:sqlite WAL 持久化与 @xterm/headless 服务端终端仿真。独创基于前台进程组（fg_pgid）的围栏写入保护，彻底杜绝自动化命令误打进正在打开的 vim 或 less；浏览器刷新或守护进程热重启均零丢帧恢复。
-              </p>
-            </div>
-            <div class="mini-ui">
-              <div class="mini-kv-list">
-                <div class="mini-kv"><span>Unix Socket</span><span style="color:var(--ok-fg)">Zero-gap atomic publish</span></div>
-                <div class="mini-kv"><span>PTY Write Fence</span><span style="color:var(--accent-fg)">expected_fg_pgid verified</span></div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 4 -->
-          <article class="bento-card span-7">
-            <div>
-              <div class="bento-kicker" data-i18n="c4_kicker">PERSISTENT BOTS &amp; 1-HOP ORCHESTRATION</div>
-              <h3 data-i18n="c4_title">透明 Markdown 长期记忆与跨机 1 跳 Bot 编排</h3>
-              <p data-i18n="c4_desc">
-                告别每次开新会话重复粘贴个人偏好。常驻 Bot 维护完全透明、可随时审阅自优化的 SOUL.md 与 MEMORY.md 文件；在对话中自然交代跨仓或跨机任务，Bot 自动在同机派发隔离项目 Worker，或向远端主机目标 Bot 发起严格限 1 跳的异步委派，持久化 Outbox 确保结果可靠回传。
-              </p>
-            </div>
-            <div class="mini-ui">
-              <div class="mini-pill-row">
-                <span class="mini-tag">SOUL.md</span>
-                <span class="mini-tag">MEMORY.md</span>
-                <span class="mini-tag accent">Same-Host Project Workers</span>
-                <span class="mini-tag ok">1-Hop Cross-Host Bot Delegation</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 5 -->
-          <article class="bento-card span-6">
-            <div>
-              <div class="bento-kicker" data-i18n="c5_kicker">MULTI-HOST MESH &amp; QUOTA VISIBILITY</div>
-              <h3 data-i18n="c5_title">多机 E2EE 统一侧栏、多 Hub 自动择优与订阅余量透视</h3>
-              <p data-i18n="c5_desc">
-                将台式机、随身笔记本与 Linux 开发机经应用层端到端加密（E2EE）汇聚进同一混合目录（局域网千兆优先、出门自动切公网盲转 Hub，⌘K 秒级穿透检索）。远端主机合盖离线仅以安静灰点标示，绝不弹全局警告条；左下角内置轻量弹层，随时按主机查看各 Agent 订阅配额余量。
-              </p>
-            </div>
-            <div class="mini-ui">
-              <div class="mini-kv-list">
-                <div class="mini-kv"><span>mac-studio (local)</span><span style="color:var(--ok-fg)">● Online · Quota 84%</span></div>
-                <div class="mini-kv"><span>mbp-travel (paired)</span><span style="color:var(--text-muted)">● Quiet Offline (Read-only)</span></div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 6 -->
-          <article class="bento-card span-6">
-            <div>
-              <div class="bento-kicker" data-i18n="c6_kicker">DECOUPLED ROAMING TASK EXTENSION</div>
-              <h3 data-i18n="c6_title">完全解耦的对等漫游任务中心与循环双护栏</h3>
-              <p data-i18n="c6_desc">
-                按 N 键 1 秒原地新建待办，支持跨主机将多条会话作为“活书签”单向绑定并按冷热聚合状态（仅待授权/异常高亮），或按依赖自动唤醒指定 Bot 开纯净对话。多主力机支持 SQLite HLC 离线读写与一键断连无痕回滚；日历循环任务内置“前序未完绝不叠卡烧 Token”双护栏——不喜欢任务系统？一行命令彻底停用，核心层零残留。
-              </p>
-            </div>
-            <div class="mini-ui">
-              <div class="mini-pill-row">
-                <span class="mini-tag warn" data-i18n="c6_pill_1">● 待授权 · 2 个关联会话</span>
-                <span class="mini-tag ok">SQLite HLC Roaming</span>
-                <span class="mini-tag">plugin disable task</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Comparison Matrix & 7-Layer Architectural Rigor (#comparison) -->
-    <section id="comparison" class="page-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="cmp_eyebrow">WHY HARBORS</span>
-          <h2 class="section-title" data-i18n="cmp_title">既有本地终端的纯粹掌控力，又有现代商业产品的从容体验。</h2>
-          <p class="section-desc" data-i18n="cmp_desc">
-            对比传统终端复用器、重型 Electron 桌面套壳工具与云端沙箱 IDE，Harbors 在原厂保真度、跨机协同与极简交互之间找到了黄金平衡点。
-          </p>
+          <h2 class="section-title" data-i18n="feat_title">为什么用 Harbors</h2>
+          <p class="section-desc" data-i18n="feat_sub">Agent 已经能并行干活了，但你的工具还停留在「一次盯一个终端窗口」。</p>
         </div>
 
         <div class="compare-table-wrap">
           <table class="compare-table">
             <thead>
               <tr>
-                <th data-i18n="th_dim">核心维度</th>
-                <th class="col-harbors" data-i18n="th_harbors">Harbors 本地优先工作台</th>
-                <th data-i18n="th_tmux">tmux / 传统多终端 TUI</th>
-                <th data-i18n="th_wrapper">重型桌面 Agent 套壳器</th>
+                <th data-i18n="th_scene">你每天遇到的场景</th>
+                <th data-i18n="th_before">只开终端 / 重型套壳工具</th>
+                <th class="col-harbors" data-i18n="th_after">用 Harbors</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="col-dim" data-i18n="r1_dim">原厂 Agent 保真度</td>
-                <td class="col-harbors" data-i18n="r1_harb">项目会话 0% 提示词注入；原厂五档权限、/ · $ · @ 补全与内联审批直通</td>
-                <td class="col-other" data-i18n="r1_tmux">纯字符流，缺少结构化工具折叠、划词引用与可视化审批卡</td>
-                <td class="col-other" data-i18n="r1_wrap">常注入私有提示词或锁定包装工作流，滞后于原厂 CLI 新特性</td>
+                <td class="col-dim" data-i18n="c1_dim">同时推进多个需求</td>
+                <td class="col-other" data-i18n="c1_before">开一堆窗口来回找，忘了哪个在跑、哪个已完成；同仓库还要手动切 Git Worktree。</td>
+                <td class="col-harbors" data-i18n="c1_after">一个侧栏看清所有项目与会话，分支自动隔离，跑完自动收起。</td>
               </tr>
               <tr>
-                <td class="col-dim" data-i18n="r2_dim">多机与移动端体验</td>
-                <td class="col-harbors" data-i18n="r2_harb">多机统一侧栏 + 离线安静降噪；已授权手机浏览器 100% 全功能对等与辅助键条</td>
-                <td class="col-other" data-i18n="r2_tmux">SSH 断线易失联，手机小屏敲快捷键与滚屏极度痛苦</td>
-                <td class="col-other" data-i18n="r2_wrap">绑定单台桌面操作系统（如仅限 macOS），移动端无法操作或仅只读</td>
+                <td class="col-dim" data-i18n="c2_dim">离开工位 / 关电脑</td>
+                <td class="col-other" data-i18n="c2_before">卡在一次权限确认就干等两小时；出门连 SSH，小屏敲终端太痛苦。</td>
+                <td class="col-harbors" data-i18n="c2_after">关网页不断连。手机浏览器直接批权限、发指令、敲持久终端。</td>
               </tr>
               <tr>
-                <td class="col-dim" data-i18n="r3_dim">界面心智与资源开销</td>
-                <td class="col-harbors" data-i18n="r3_harb">轻量 Node.js 22 无头守护进程；专注单视图秒切，完结委派与 24h 闲置自动折叠</td>
-                <td class="col-other" data-i18n="r3_tmux">多 Pane 挤压变形，历史会话与退出的终端需手工逐一清理</td>
-                <td class="col-other" data-i18n="r3_wrap">Electron 多实例内存占用高，强绑复杂 Diff 分屏与强制任务流</td>
+                <td class="col-dim" data-i18n="c3_dim">多台电脑来回切</td>
+                <td class="col-other" data-i18n="c3_before">代码分散在 Mac、Linux、云主机，各管各的，得先想「仓在哪台机器上」。</td>
+                <td class="col-harbors" data-i18n="c3_after">多台机器收进同一个入口，在线离线一目了然，一点就能接力。</td>
               </tr>
               <tr>
-                <td class="col-dim" data-i18n="r4_dim">长期记忆与安全边界</td>
-                <td class="col-harbors" data-i18n="r4_harb">透明 Markdown 记忆；严禁后台 Agent 子进程自批权限、改配置或超 1 跳套娃转包</td>
-                <td class="col-other" data-i18n="r4_tmux">无跨仓角色记忆，自动化脚本无前台进程组防误写保护</td>
-                <td class="col-other" data-i18n="r4_wrap">记忆黑盒存储难以审计，子 Agent 权限边界容易套娃失控</td>
+                <td class="col-dim" data-i18n="c4_dim">想管起来，又怕被绑架</td>
+                <td class="col-other" data-i18n="c4_before">很多 GUI 套壳太重，还常偷偷改提示词、滞后于官方 CLI 新能力。</td>
+                <td class="col-harbors" data-i18n="c4_after">项目对话零注入，权限模式和 / @ $ 命令直接透传官方 CLI。</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="arch-callout">
-          <div>
-            <span class="section-eyebrow" style="margin-bottom:6px;" data-i18n="arch_eyebrow">ARCHITECTURAL RIGOR</span>
-            <h3 data-i18n="arch_title">7 层单向 DAG 物理隔离与安全红线</h3>
-            <p data-i18n="arch_desc">
-              每次提交均经 TypeScript Project References 与 dependency-cruiser 静态门禁校验（0 循环依赖、0 跨层穿透）。所有受管后台 Agent 子进程在服务端协议层被严格拦截：绝不允许调用接口自批或代批工具权限（agent.approve），绝不允许篡改宿主设置或销毁无关工作区。
-            </p>
-          </div>
-          <div class="dag-layers" aria-label="7-Layer Architecture">
-            <div class="dag-node">
-              <span class="dag-level">L0 · CONTRACTS</span>
-              <span class="dag-pkg">@harbor/contracts</span>
-              <span class="dag-role" data-i18n="dag_l0">零依赖协议契约与 Zod 校验</span>
-            </div>
-            <div class="dag-node">
-              <span class="dag-level">L1-A · HEADLESS PTY</span>
-              <span class="dag-pkg">@harbor/pty</span>
-              <span class="dag-role" data-i18n="dag_l1a">VT 快照、流控与 pgid 围栏</span>
-            </div>
-            <div class="dag-node">
-              <span class="dag-level">L1-B · ADAPTERS</span>
-              <span class="dag-pkg">@harbor/agent-adapters</span>
-              <span class="dag-role" data-i18n="dag_l1b">Claude / Codex / AGY / ACP</span>
-            </div>
-            <div class="dag-node">
-              <span class="dag-level">L2 · DOMAIN CORE</span>
-              <span class="dag-pkg">@harbor/core</span>
-              <span class="dag-role" data-i18n="dag_l2">SQLite、Worktree、Bot 与会话</span>
-            </div>
-            <div class="dag-node">
-              <span class="dag-level">L3 · DAEMON</span>
-              <span class="dag-pkg">@harbor/server</span>
-              <span class="dag-role" data-i18n="dag_l3">鉴权、多机互联与 RPC 网关</span>
-            </div>
-            <div class="dag-node">
-              <span class="dag-level">L4 · CLI &amp; WEB</span>
-              <span class="dag-pkg">cli + frontend</span>
-              <span class="dag-role" data-i18n="dag_l4">Unix Socket CLI 与三栏工作台</span>
-            </div>
-          </div>
-        </div>
+        <p class="bot-footnote" data-i18n="bot_note">
+          当同时盯多个项目也嫌累时，还可以把跨项目和跨机任务交给有长期记忆的 Bot 去协调。
+        </p>
+
+        <p class="arch-footnote">
+          <span data-i18n="arch_note">想了解架构分层、通信协议与安全边界？</span>
+          <a href="https://github.com/itharbors/harbors/tree/main/docs" target="_blank" rel="noreferrer" data-i18n="arch_link">查看技术文档 ↗</a>
+        </p>
       </div>
     </section>
 
-    <!-- Quick Start Onboarding (#quickstart) -->
+    <!-- Screen 4: Quick Start + Clean Public Ecosystem -->
     <section id="quickstart" class="page-section">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow" data-i18n="qs_eyebrow">QUICK START</span>
-          <h2 class="section-title" data-i18n="qs_title">一分钟本地部署，所有代码与数据留在你自己的机器上。</h2>
-          <p class="section-desc" data-i18n="qs_desc">
-            基于 Node.js 22 原生内置 node:sqlite 构建，无需配置外部数据库或云账号，克隆即跑。
-          </p>
+          <h2 class="section-title" data-i18n="qs_title">一分钟本地部署</h2>
+          <p class="section-desc" data-i18n="qs_desc">无需云账号或外部数据库，所有代码与会话留在你自己的机器上。</p>
         </div>
 
         <div class="qs-layout">
           <div class="qs-terminal-card">
-            <div class="qs-tab-bar" role="tablist" aria-label="Quick Start Commands">
-              <button class="qs-tab-btn active" type="button" data-qs="launch" data-i18n="qs_tab_1">1. 安装与启动</button>
-              <button class="qs-tab-btn" type="button" data-qs="cli" data-i18n="qs_tab_2">2. CLI 自动化调度</button>
-              <button class="qs-tab-btn" type="button" data-qs="daemon" data-i18n="qs_tab_3">3. 守护进程与插件</button>
-              <button class="qs-tab-btn" type="button" data-qs="tools" data-i18n="qs_tab_4">4. 安装 agent-tools</button>
+            <div class="qs-tab-bar" role="tablist">
+              <button class="qs-tab-btn active" type="button" data-qs="launch" data-i18n="qs_t1">安装与启动</button>
+              <button class="qs-tab-btn" type="button" data-qs="cli" data-i18n="qs_t2">命令行调用</button>
               <button id="qs-copy-btn" class="qs-copy-btn" type="button" data-i18n="btn_copy">复制</button>
             </div>
             <pre id="qs-code-block" class="qs-pre"><code>git clone https://github.com/itharbors/harbors.git
 cd harbors
 pnpm install &amp;&amp; pnpm build
-pnpm start   # 自动打开本机鉴权工作台 http://127.0.0.1:4310</code></pre>
+pnpm start   # http://127.0.0.1:4310</code></pre>
           </div>
 
           <aside class="qs-checklist-card">
-            <div>
-              <h3 data-i18n="qs_req_title">运行环境要求</h3>
-              <div class="qs-reqs">
-                <div class="qs-req-row">
-                  <strong>Node.js</strong>
-                  <span class="mono">&gt;= 22.5.0 (built-in node:sqlite)</span>
-                </div>
-                <div class="qs-req-row">
-                  <strong>pnpm &amp; Git</strong>
-                  <span class="mono">pnpm 11.x · Git worktree</span>
-                </div>
-                <div class="qs-req-row">
-                  <strong>Python 3</strong>
-                  <span data-i18n="qs_req_py">推荐（零编译分配原生 PTY）</span>
-                </div>
-                <div class="qs-req-row">
-                  <strong>Agent CLIs</strong>
-                  <span class="mono">claude / codex / agy / ACP</span>
-                </div>
-              </div>
-            </div>
-            <div style="padding:12px 14px;border-radius:9px;background:var(--bg-panel);border:1px solid var(--border-subtle);font-size:12.5px;color:var(--text-secondary);" data-i18n="qs_tip">
-              提示：执行 <code class="mono">pnpm --filter @harbor/cli link --global</code> 后，即可在任意目录直接使用 <code class="mono">harbor start</code>。
+            <h3 data-i18n="qs_req">环境要求</h3>
+            <div class="qs-reqs">
+              <div class="qs-req-row"><strong>Node.js</strong><span class="mono">&gt;= 22.5.0</span></div>
+              <div class="qs-req-row"><strong>pnpm / Git</strong><span class="mono">pnpm 11 · Git</span></div>
+              <div class="qs-req-row"><strong>Python 3</strong><span data-i18n="qs_py">推荐（原生 PTY）</span></div>
+              <div class="qs-req-row"><strong>Agent CLI</strong><span class="mono">claude / codex / agy</span></div>
             </div>
           </aside>
         </div>
       </div>
     </section>
-
-    <!-- itharbors Companion Ecosystem (#ecosystem) -->
-    <section id="ecosystem" class="page-section" style="border-bottom:0;">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="eco_eyebrow">ITHARBORS ECOSYSTEM</span>
-          <h2 class="section-title" data-i18n="eco_title">围绕本地优先 Agent 打造的开源技术矩阵。</h2>
-          <p class="section-desc" data-i18n="eco_desc">
-            除旗舰工作台 Harbors 外，itharbors 还提供跨平台桌面/浏览器自动化工具集与模块化运行时底座，全部遵循宽松开源协议。
-          </p>
-        </div>
-
-        <div class="eco-primary-grid">
-          <article class="eco-card">
-            <div>
-              <div class="eco-card-top">
-                <span class="eco-name">agent-tools</span>
-                <span class="brand-badge">Apache-2.0 · macOS / Win / Linux</span>
-              </div>
-              <p data-i18n="eco_at_desc">
-                7 个独立跨平台命令行工具 + 8 个开箱即用的 Agent Skills，赋予 Coding Agent 操作真实浏览器、原生桌面窗口、OCR 键鼠、Office 文档与录屏通知的能力，每一步均输出干净的结构化 JSON。
-              </p>
-              <div class="eco-cli-grid">
-                <div class="eco-cli-item"><code>chrome-ctl</code><span data-i18n="at_1">网页浏览、填表与 Markdown 提取</span></div>
-                <div class="eco-cli-item"><code>desktop-ctl</code><span data-i18n="at_2">原生窗口、无障碍控件与剪贴板</span></div>
-                <div class="eco-cli-item"><code>computer-use</code><span data-i18n="at_3">屏幕截图、本地 OCR 与键鼠操控</span></div>
-                <div class="eco-cli-item"><code>doc-ctl / media-ctl</code><span data-i18n="at_4">PDF/Office 读写、录屏抽帧与通知</span></div>
-              </div>
-            </div>
-            <a class="eco-link" href="https://github.com/itharbors/agent-tools" target="_blank" rel="noreferrer">github.com/itharbors/agent-tools ↗</a>
-          </article>
-
-          <article class="eco-card">
-            <div>
-              <div class="eco-card-top">
-                <span class="eco-name">magnet</span>
-                <span class="brand-badge">Apache-2.0 · Node.js 22.13+ ESM</span>
-              </div>
-              <p data-i18n="eco_mag_desc">
-                面向 Harbors 生态兼容应用的宿主无关插件运行时。内置严格的插件 Manifest 契约校验、受控生命周期状态机（加载 / 激活 / 销毁）以及插件级独立存储空间隔离。
-              </p>
-              <div class="mini-kv-list" style="margin-bottom:18px;">
-                <div class="mini-kv"><span>Manifest Contract</span><span data-i18n="mag_1">运行时版本与类型边界强校验</span></div>
-                <div class="mini-kv"><span>Lifecycle State</span><span data-i18n="mag_2">确定性加载、热切换与安全卸载</span></div>
-                <div class="mini-kv"><span>Isolated Storage</span><span data-i18n="mag_3">插件私有持久化作用域隔离</span></div>
-              </div>
-            </div>
-            <a class="eco-link" href="https://github.com/itharbors/magnet" target="_blank" rel="noreferrer">github.com/itharbors/magnet ↗</a>
-          </article>
-        </div>
-
-        <div class="foundations-bar" aria-label="Foundation Open-Source Libraries">
-          <a class="foundation-cell" href="https://github.com/itharbors/ui" target="_blank" rel="noreferrer">
-            <div class="foundation-head"><strong>@itharbors/ui</strong><span>MIT ↗</span></div>
-            <p data-i18n="lib_ui">轻量级 Web UI 基础控件库与高性能节点图编辑器（Node Graph）。</p>
-          </a>
-          <a class="foundation-cell" href="https://github.com/itharbors/structures" target="_blank" rel="noreferrer">
-            <div class="foundation-head"><strong>@itharbors/structures</strong><span>MIT ↗</span></div>
-            <p data-i18n="lib_struct">零依赖 TypeScript 基础数据结构、事件总线、对象池与任务调度器。</p>
-          </a>
-          <a class="foundation-cell" href="https://github.com/itharbors/module" target="_blank" rel="noreferrer">
-            <div class="foundation-head"><strong>@itharbors/module</strong><span>MIT ↗</span></div>
-            <p data-i18n="lib_mod">零依赖的极简 TypeScript / Node.js 模块生命周期与状态管理底座。</p>
-          </a>
-          <a class="foundation-cell" href="https://github.com/itharbors/workflow" target="_blank" rel="noreferrer">
-            <div class="foundation-head"><strong>@itharbors/workflow</strong><span>MIT ↗</span></div>
-            <p data-i18n="lib_wf">声明式多包工作区与构建流水线编排工具。</p>
-          </a>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- Commercial 4-Column Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="#top" class="brand-link">
-            <span class="brand-emblem" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="17" height="17" fill="none">
-                <circle cx="16" cy="7.8" r="2.5" fill="var(--accent-fg)" />
-                <path d="M16 10.6V24.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-                <path d="M11 14.5H21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-                <path d="M7.8 18.2C7.8 22.1 11.4 24.5 16 24.5C20.6 24.5 24.2 22.1 24.2 18.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-              </svg>
-            </span>
-            <span>Harbors</span>
-          </a>
-          <p class="footer-brand-desc" data-i18n="footer_desc">
-            本地优先的多机、多 Agent 协作与持久终端工作台。尊重原厂 CLI 体验，守护本地代码主权。
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4 data-i18n="f_col_prod">产品导航</h4>
-          <ul>
-            <li><a href="#workbench" data-i18n="nav_workbench">交互预览</a></li>
-            <li><a href="#workflow" data-i18n="nav_workflow">极简上手</a></li>
-            <li><a href="#capabilities" data-i18n="nav_capabilities">核心能力</a></li>
-            <li><a href="#comparison" data-i18n="nav_comparison">方案对比</a></li>
-            <li><a href="#quickstart" data-i18n="f_qs">快速部署</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4 data-i18n="f_col_eco">开源仓库</h4>
-          <ul>
-            <li><a href="https://github.com/itharbors/harbors" target="_blank" rel="noreferrer">itharbors/harbors</a></li>
-            <li><a href="https://github.com/itharbors/agent-tools" target="_blank" rel="noreferrer">itharbors/agent-tools</a></li>
-            <li><a href="https://github.com/itharbors/magnet" target="_blank" rel="noreferrer">itharbors/magnet</a></li>
-            <li><a href="https://github.com/itharbors/ui" target="_blank" rel="noreferrer">itharbors/ui</a></li>
-            <li><a href="https://github.com/itharbors/structures" target="_blank" rel="noreferrer">itharbors/structures</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4 data-i18n="f_col_docs">文档与资源</h4>
-          <ul>
-            <li><a href="https://github.com/itharbors/harbors/blob/main/README.zh-CN.md" target="_blank" rel="noreferrer">中文文档 (README)</a></li>
-            <li><a href="https://github.com/itharbors/harbors/blob/main/README.md" target="_blank" rel="noreferrer">English Documentation</a></li>
-            <li><a href="https://github.com/itharbors/harbors/tree/main/docs" target="_blank" rel="noreferrer" data-i18n="f_kb">架构与设计知识库</a></li>
-            <li><a href="https://github.com/itharbors/harbors/issues" target="_blank" rel="noreferrer">GitHub Issues</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span data-i18n="footer_copy">Apache-2.0 &amp; MIT Open Source · 由 <a href="https://github.com/VisualSJ" target="_blank" rel="noreferrer">Sijie Wang (@VisualSJ)</a> 构建与维护</span>
-        <div style="display:flex;gap:18px;">
-          <a href="https://github.com/itharbors" target="_blank" rel="noreferrer">github.com/itharbors</a>
-          <a href="https://visualsj.github.io" target="_blank" rel="noreferrer">visualsj.github.io</a>
-        </div>
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">Apache-2.0 License</span>
+      <div class="footer-links">
+        <a href="https://github.com/itharbors/harbors" target="_blank" rel="noreferrer">Harbors</a>
+        <a href="https://github.com/itharbors/harbors/tree/main/docs" target="_blank" rel="noreferrer" data-i18n="f_docs">文档</a>
+        <a href="https://github.com/itharbors" target="_blank" rel="noreferrer">github.com/itharbors</a>
       </div>
     </div>
   </footer>
