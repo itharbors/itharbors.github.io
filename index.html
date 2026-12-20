@@ -94,7 +94,7 @@
       </h1>
 
       <p class="hero-lead" data-i18n="hero_lead">
-        把 Claude Code、Codex、Antigravity 和持久终端收进一个安静的工作台。不套壳、不改行为，离开工位也能用手机接力。
+        把 Claude Code、Codex、Antigravity 和持久终端收进一个工作台——跨机切换、自动编排，出门也能用手机接力。
       </p>
 
       <div class="hero-cta-row">
@@ -119,10 +119,10 @@
     <section id="workbench" class="stage-section container" aria-label="Interactive Harbors Workbench">
       <div class="stage-toolbar">
         <div class="scenario-tabs" role="tablist" aria-label="Workbench Scenarios">
-          <button class="scenario-tab active" type="button" role="tab" aria-selected="true" data-scenario="chat" data-i18n="tab_chat">项目对话</button>
-          <button class="scenario-tab" type="button" role="tab" aria-selected="false" data-scenario="terminal" data-i18n="tab_term">持久终端</button>
-          <button class="scenario-tab" type="button" role="tab" aria-selected="false" data-scenario="bot" data-i18n="tab_bot">Bot 与委派</button>
+          <button class="scenario-tab active" type="button" role="tab" aria-selected="true" data-scenario="bot" data-i18n="tab_bot">Bot 与委派</button>
           <button class="scenario-tab" type="button" role="tab" aria-selected="false" data-scenario="tasks" data-i18n="tab_tasks">任务中心</button>
+          <button class="scenario-tab" type="button" role="tab" aria-selected="false" data-scenario="chat" data-i18n="tab_chat">项目对话</button>
+          <button class="scenario-tab" type="button" role="tab" aria-selected="false" data-scenario="terminal" data-i18n="tab_term">持久终端</button>
         </div>
 
         <div class="viewport-switch" role="group" aria-label="Device View">
@@ -196,7 +196,7 @@
                     <span class="hb-rail-plus" aria-hidden="true">+</span>
                   </div>
 
-                  <button class="hb-scope-card" type="button" data-goto-scenario="bot">
+                  <button class="hb-scope-card active" type="button" data-goto-scenario="bot">
                     <span class="hb-scope-avatar bot" aria-hidden="true">
                       <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="9" cy="9" r="3"></circle>
@@ -215,7 +215,7 @@
                     <span class="hb-rail-plus" aria-hidden="true">+</span>
                   </div>
 
-                  <button class="hb-scope-card active" type="button" data-goto-scenario="chat">
+                  <button class="hb-scope-card" type="button" data-goto-scenario="chat">
                     <span class="hb-scope-avatar proj" aria-hidden="true">
                       <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 13l6-9 6 9H3z"></path>
@@ -411,50 +411,50 @@
       </div>
     </section>
 
-    <!-- Screen 3: Why Harbors (4 real-world before/after rows + subtle Bot note) -->
+    <!-- Screen 3: Why Harbors (Multi-host, Multi-agent, Orchestration, Mobile) -->
     <section id="features" class="page-section">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title" data-i18n="feat_title">为什么用 Harbors</h2>
-          <p class="section-desc" data-i18n="feat_sub">Agent 已经能并行干活了，但你的工具还停留在「一次盯一个终端窗口」。</p>
+          <p class="section-desc" data-i18n="feat_sub">别再人肉连 SSH、挨个切工具、当 Agent 之间的复制粘贴搬运工。</p>
         </div>
 
         <div class="compare-table-wrap">
           <table class="compare-table">
             <thead>
               <tr>
-                <th data-i18n="th_scene">你每天遇到的场景</th>
-                <th data-i18n="th_before">只开终端 / 重型套壳工具</th>
+                <th data-i18n="th_scene">核心能力</th>
+                <th data-i18n="th_before">多原生 Agent 客户端</th>
                 <th class="col-harbors" data-i18n="th_after">用 Harbors</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="col-dim" data-i18n="c1_dim">同时推进多个需求</td>
-                <td class="col-other" data-i18n="c1_before">开一堆窗口来回找，忘了哪个在跑、哪个已完成；同仓库还要手动切 Git Worktree。</td>
-                <td class="col-harbors" data-i18n="c1_after">一个侧栏看清所有项目与会话，分支自动隔离，跑完自动收起。</td>
+                <td class="col-dim" data-i18n="c1_dim">多电脑统一</td>
+                <td class="col-other" data-i18n="c1_before">家里的 Mac、公司的 Linux、云主机各管各的；切机器先连 SSH、找目录。</td>
+                <td class="col-harbors" data-i18n="c1_after">一个入口管所有机器。所有项目和会话汇聚同一侧栏，点哪台切哪台；远端离线安静标灰点，不弹窗刷屏。</td>
               </tr>
               <tr>
-                <td class="col-dim" data-i18n="c2_dim">离开工位 / 关电脑</td>
-                <td class="col-other" data-i18n="c2_before">卡在一次权限确认就干等两小时；出门连 SSH，小屏敲终端太痛苦。</td>
-                <td class="col-harbors" data-i18n="c2_after">关网页不断连。手机浏览器直接批权限、发指令、敲持久终端。</td>
+                <td class="col-dim" data-i18n="c2_dim">多 Agent 切换</td>
+                <td class="col-other" data-i18n="c2_before">Claude Code、Codex、Antigravity 各一套窗口和习惯，换个模型像换了个工作台。</td>
+                <td class="col-harbors" data-i18n="c2_after">同一工作台自由切引擎。原厂 CLI 直通、零提示词注入，权限模式和 / @ $ 命令保持官方手感。</td>
               </tr>
               <tr>
-                <td class="col-dim" data-i18n="c3_dim">多台电脑来回切</td>
-                <td class="col-other" data-i18n="c3_before">代码分散在 Mac、Linux、云主机，各管各的，得先想「仓在哪台机器上」。</td>
-                <td class="col-harbors" data-i18n="c3_after">多台机器收进同一个入口，在线离线一目了然，一点就能接力。</td>
+                <td class="col-dim" data-i18n="c3_dim">跨机 / 多 Agent 编排</td>
+                <td class="col-other" data-i18n="c3_before">你得当搬运工——等 A 写完代码，再自己切到另一台机器贴给 B 跑测试。</td>
+                <td class="col-harbors" data-i18n="c3_after">一句话自动派活。本机自动拉起隔离 Worktree 的 Worker，跨机可 1 跳委派给远端 Bot；结果自动回传，严禁嵌套失控与自批权限。</td>
               </tr>
               <tr>
-                <td class="col-dim" data-i18n="c4_dim">想管起来，又怕被绑架</td>
-                <td class="col-other" data-i18n="c4_before">很多 GUI 套壳太重，还常偷偷改提示词、滞后于官方 CLI 新能力。</td>
-                <td class="col-harbors" data-i18n="c4_after">项目对话零注入，权限模式和 / @ $ 命令直接透传官方 CLI。</td>
+                <td class="col-dim" data-i18n="c4_dim">离开工位不中断</td>
+                <td class="col-other" data-i18n="c4_before">一离开电脑就看不到哪台机器卡住了，手机连 SSH 根本没法管。</td>
+                <td class="col-harbors" data-i18n="c4_after">关页不断，手机照管。桌面与手机浏览器 100% 业务对等，出门也能批权限、切机器、敲终端。</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <p class="bot-footnote" data-i18n="bot_note">
-          当同时盯多个项目也嫌累时，还可以把跨项目和跨机任务交给有长期记忆的 Bot 去协调。
+          需要长期记忆时，还能给每个常驻 Bot 维护透明的 Markdown 规则，不用每次新开对话重复交代。
         </p>
 
         <p class="arch-footnote">
